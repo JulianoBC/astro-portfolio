@@ -8,7 +8,7 @@ interface Props {
   readingTime?: number;
 }
 
-const { title, description, pubDate, url, tags, readingTime } = Astro.props;
+const { title, titleEn, description, descriptionEn, pubDate, url, tags, readingTime } = Astro.props;
 const formattedDate = pubDate.toLocaleDateString('pt-BR', {
   year: 'numeric',
   month: 'long',
@@ -32,10 +32,10 @@ const formattedDate = pubDate.toLocaleDateString('pt-BR', {
     </div>
     
     <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors leading-tight">
-      <a href={url}>{title}</a>
+      <a href={url} data-i18n-pt={title} data-i18n-en={titleEn || title}>{title}</a>
     </h2>
     
-    <p class="text-slate-600 dark:text-slate-300 text-base leading-relaxed line-clamp-3 font-normal">
+    <p class="text-slate-600 dark:text-slate-300 text-base leading-relaxed line-clamp-3 font-normal" data-i18n-pt={description} data-i18n-en={descriptionEn || description}>
       {description}
     </p>
     
