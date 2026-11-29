@@ -7,7 +7,8 @@ interface Props {
 
 const { caseEntry } = Astro.props;
 const { title, titleEn, summary, summaryEn, category, density, repo, proprietary } = caseEntry.data;
-const href = `/cases/${caseEntry.slug}`;
+const _seg = Astro.url.pathname.split('/')[1];
+const href = `/${_seg === 'pt-br' ? 'pt-br' : 'en'}/cases/${caseEntry.slug}`;
 ---
 
 <a href={href} class="case-card">

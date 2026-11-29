@@ -3,6 +3,9 @@ import HeaderLogo from './HeaderLogo.astro';
 import HeaderNavMenu from './HeaderNavMenu.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import LanguageToggle from './LanguageToggle.astro';
+
+interface Props { title?: string; lang?: 'en' | 'pt-BR' }
+const { lang = 'en' } = Astro.props;
 ---
 
 <header class="header">
@@ -10,10 +13,10 @@ import LanguageToggle from './LanguageToggle.astro';
     <HeaderLogo />
     
     <div class="header-actions">
-      <HeaderNavMenu />
+      <HeaderNavMenu lang={lang} />
       <div class="header-toggles">
         <ThemeToggle />
-        <LanguageToggle />
+        <LanguageToggle lang={lang} />
       </div>
     </div>
   </div>

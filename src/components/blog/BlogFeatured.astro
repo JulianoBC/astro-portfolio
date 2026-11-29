@@ -10,7 +10,9 @@ const featuredPost = posts.find((post) => post.slug === "arquitetura-offline-fir
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 )[0];
 
-const postUrl = `/blog/${featuredPost.slug}`;
+const _seg = Astro.url.pathname.split('/')[1];
+const lp = (p: string) => `/${_seg === 'pt-br' ? 'pt-br' : 'en'}${p}`;
+const postUrl = lp(`/blog/${featuredPost.slug}`);
 const wordCount = (featuredPost.body || '').trim().split(/\s+/).filter(Boolean).length;
 const readingTime = Math.max(1, Math.ceil(wordCount / 200));
 ---

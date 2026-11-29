@@ -2,6 +2,8 @@
 import { getCollection } from 'astro:content';
 
 const posts = await getCollection('blog');
+const _seg = Astro.url.pathname.split('/')[1];
+const lp = (p: string) => `/${_seg === 'pt-br' ? 'pt-br' : 'en'}${p}`;
 const latestPosts = posts
   .filter((post) => post.slug !== 'arquitetura-offline-first-sqlite-outbox')
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
@@ -14,7 +16,7 @@ const latestPosts = posts
       <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
       <span data-translate-key="blog.recent">Artigos Recentes</span>
     </h2>
-    <a href="/blog" class="text-blue-600 dark:text-blue-400 hover:underline text-xs font-semibold flex items-center gap-1 group">
+    <a href={lp('/blog')} class="text-blue-600 dark:text-blue-400 hover:underline text-xs font-semibold flex items-center gap-1 group">
       <span data-translate-key="blog.viewAll">Ver todos</span>
       <span class="transition-transform group-hover:translate-x-0.5">→</span>
     </a>
@@ -39,7 +41,7 @@ const latestPosts = posts
             </div>
             
             <h3 class="text-base font-semibold leading-snug">
-              <a href={`/blog/${post.slug}`} class="text-slate-900 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2">
+              <a href={lp(`/blog/${post.slug}`)} class="text-slate-900 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2">
                 {post.data.title}
               </a>
             </h3>

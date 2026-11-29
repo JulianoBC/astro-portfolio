@@ -1,9 +1,13 @@
 ---
-import LayoutBlog from "../../layouts/LayoutBlog.astro";
-import PostPreview from "../../components/blog/PostPreview.astro";
-import BlogFeatured from "../../components/blog/BlogFeatured.astro";
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'pt-BR' } }];
+}
+const { lang } = Astro.params as { lang: 'en' | 'pt-BR' };
+import LayoutBlog from "../../../layouts/LayoutBlog.astro";
+import PostPreview from "../../../components/blog/PostPreview.astro";
+import BlogFeatured from "../../../components/blog/BlogFeatured.astro";
 import { getCollection } from "astro:content";
-import { siteConfig } from "../../config/site";
+import { siteConfig } from "../../../config/site";
 
 const posts = await getCollection("blog");
 const featuredSlug = "arquitetura-offline-first-sqlite-outbox";
@@ -22,7 +26,7 @@ const allTags = Array.from(
 ).sort();
 ---
 
-<LayoutBlog title={`Blog - ${siteConfig.title}`}>
+<LayoutBlog lang={lang} title={`Blog - ${siteConfig.title}`}>
   <div class="px-4 sm:px-6 lg:px-8 py-8" x-data="blogSearch()" x-init="init()">
     <header class="mb-12 text-center">
       <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4" data-translate-key="blog.title">
@@ -160,7 +164,7 @@ const allTags = Array.from(
                   class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-3 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                 >
                   <a
-                    :href="'/blog/' + post.slug"
+                    :href="'${'/'+ (lang==='pt-BR'?'pt-br':'en')}/blog/' + post.slug"
                     x-text="post.title"></a>
                 </h2>
 
@@ -171,7 +175,7 @@ const allTags = Array.from(
                 </p>
 
                 <a
-                  :href="'/blog/' + post.slug"
+                  :href="'${'/'+ (lang==='pt-BR'?'pt-br':'en')}/blog/' + post.slug"
                   class="inline-flex items-center text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300"
                 >
                   Ler artigo completo

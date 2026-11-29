@@ -1,0 +1,47 @@
+---
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'pt-BR' } }];
+}
+const { lang } = Astro.params as { lang: 'en' | 'pt-BR' };
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/header/Header.astro';
+import Hero from '../../components/hero/Hero.astro';
+import About from '../../components/about/About.astro';
+import LatestPosts from '../../components/blog/LatestPosts.astro';
+import BlogFeatured from '../../components/blog/BlogFeatured.astro';
+import Projects from '../../components/project/Projects.astro';
+import { siteConfig } from '../../config/site';
+---
+
+<Layout lang={lang} title={`${siteConfig.title} - FullStack Web Developer`}>
+  <Header title={siteConfig.title} lang={lang} />
+  <main class="pt-24 flex-1">
+    <div class="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+      <div class="lg:col-span-2">
+        <Hero />
+      </div>
+      <div class="lg:col-span-1 blog-content">
+        <div class="space-y-4">
+          <BlogFeatured />
+          <LatestPosts />
+        </div>
+      </div>
+    </div>
+    <About id="about" />
+    <Projects />
+  </main>
+</Layout>
+
+<style>
+  main {
+    margin: 0;
+    width: 100%;
+  }
+  .blog-content {
+    display: flex;
+    flex-direction: column;
+  }
+  .space-y-4 > * + * {
+    margin-top: 1rem;
+  }
+</style>

@@ -9,4 +9,11 @@ export default defineConfig({
   output: 'static',
   adapter: vercel(),
   integrations: [tailwind(), alpinejs()],
+  i18n: {
+    locales: ['en', 'pt-BR'],
+    defaultLocale: 'en',
+    routing: {
+      prefixDefaultLocale: true,
+    },
+  },
 });

@@ -6,13 +6,14 @@ import Footer from '../components/footer/Footer.astro';
 
 interface Props {
   title: string;
+  lang?: 'en' | 'pt-BR';
 }
 
-const { title } = Astro.props;
+const { title, lang = 'en' } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang={lang} class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="description" content={siteConfig.description} />
@@ -35,14 +36,15 @@ const { title } = Astro.props;
     <ViewTransitions />
   </head>
   <body class="bg-[#f8fafc] dark:bg-[#0b1120] text-slate-800 dark:text-slate-100 min-h-screen flex flex-col font-sans transition-colors duration-300">
-    <Header title={siteConfig.title} />
+    <Header title={siteConfig.title} lang={lang} />
     
     <main class="flex-1 pt-24 pb-16 w-full">
       <slot />
     </main>
 
-    <Footer />
-  </body>
+    <Footer lang={lang} />
+  <script>import "../scripts/i18n-client";</script>
+	</body>
 </html>
 
 <style is:global>

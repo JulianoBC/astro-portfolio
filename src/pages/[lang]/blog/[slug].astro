@@ -1,14 +1,20 @@
 ---
+const _seg = (Astro.params as any).lang || 'en';
+const lp = (p: string) => `/${_seg === 'pt-BR' ? 'pt-BR' : 'en'}${p}`;
+const { lang } = Astro.params as { lang: 'en' | 'pt-BR' };
 import { getCollection, type CollectionEntry } from 'astro:content';
-import LayoutBlog from '../../layouts/LayoutBlog.astro';
-import { siteConfig } from '../../config/site';
+import LayoutBlog from '../../../layouts/LayoutBlog.astro';
+import { siteConfig } from '../../../config/site';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
-  return posts.map((post) => ({
-    params: { slug: post.slug },
-    props: { post },
-  }));
+  const langs = ['en', 'pt-BR'] as const;
+  return posts.flatMap((post) =>
+    langs.map((lang) => ({
+      params: { lang, slug: post.slug },
+      props: { post },
+    }))
+  );
 }
 
 interface Props {
@@ -29,7 +35,7 @@ const formattedDate = post.data.pubDate.toLocaleDateString('pt-BR', {
 });
 ---
 
-<LayoutBlog title={`${post.data.title} - ${siteConfig.title}`}>
+<LayoutBlog lang={lang} title={`${post.data.title} - ${siteConfig.title}`}>
   <!-- Barra de Progresso de Leitura Fixa no Topo -->
   <div 
     id="reading-progress" 
@@ -43,7 +49,7 @@ const formattedDate = post.data.pubDate.toLocaleDateString('pt-BR', {
     <!-- Navegação Voltar -->
     <div class="mb-8">
       <a 
-        href="/blog" 
+        href={lp('/blog')} 
         class="inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 transition-colors group"
       >
         <svg class="w-4 h-4 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -179,7 +185,7 @@ const formattedDate = post.data.pubDate.toLocaleDateString('pt-BR', {
     <!-- Rodapé de Navegação do Post -->
     <div class="mt-12 flex items-center justify-between">
       <a 
-        href="/blog" 
+        href={lp('/blog')} 
         class="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline"
       >
         ← Voltar para o blog

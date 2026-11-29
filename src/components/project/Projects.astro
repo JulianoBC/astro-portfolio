@@ -1,6 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 
+const _seg = Astro.url.pathname.split('/')[1];
+const lp = (p: string) => `/${_seg === 'pt-br' ? 'pt-br' : 'en'}${p}`;
 const cases = (await getCollection('cases')).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
@@ -15,7 +17,7 @@ const cases = (await getCollection('cases')).sort(
         Sistemas reais documentados em nível de decisão — cada case mostra o problema,
         a arquitetura e os trade-offs assumidos.
       </p>
-      <a href="/cases" class="projects-all-link">
+      <a href={lp('/cases')} class="projects-all-link">
         <span data-translate-key="projects.all">Ver todos os cases</span>
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
@@ -23,7 +25,7 @@ const cases = (await getCollection('cases')).sort(
 
     <div class="projects-grid">
       {cases.map((caseEntry) => (
-        <a href={`/cases/${caseEntry.slug}`} class="project-card">
+        <a href={lp(`/cases/${caseEntry.slug}`)} class="project-card">
           <article class="project-card-inner">
             <div class="project-card-top">
               <span class="project-category">{caseEntry.data.category}</span>

@@ -8,11 +8,13 @@ interface Props {
   readingTime?: number;
 }
 
+const _seg = Astro.url.pathname.split('/')[1];
+const lp = (p: string) => `/${_seg === 'pt-br' ? 'pt-br' : 'en'}${p}`;
 const { title, description, pubDate, tags, slug, readingTime } = Astro.props;
 ---
 
 <a 
-  href={`/blog/${slug}`}
+  href={lp(`/blog/${slug}`)}
   class="block group"
 >
   <article class="bg-white dark:bg-slate-800 rounded-xl shadow-md overflow-hidden border border-slate-200/80 dark:border-slate-700/80 transition-all duration-300 group-hover:shadow-xl group-hover:border-blue-400 dark:group-hover:border-blue-500/60 group-hover:-translate-y-1">

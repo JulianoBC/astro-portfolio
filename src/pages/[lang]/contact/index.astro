@@ -1,11 +1,15 @@
 ---
-import Layout from "../../layouts/Layout.astro";
-import Header from "../../components/header/Header.astro";
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'pt-BR' } }];
+}
+const { lang } = Astro.params as { lang: 'en' | 'pt-BR' };
+import Layout from "../../../layouts/Layout.astro";
+import Header from "../../../components/header/Header.astro";
 
 const pageTitle = "Contact Me";
 ---
 
-<Layout title={pageTitle}>
+<Layout lang={lang} title={pageTitle}>
   <Header />
   <!-- Indicador de carregamento de traduções -->
   <div

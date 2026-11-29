@@ -1,15 +1,18 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
-import Layout from '../../layouts/Layout.astro';
-import Header from '../../components/header/Header.astro';
-import { siteConfig } from '../../config/site';
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/header/Header.astro';
+import { siteConfig } from '../../../config/site';
 
 export async function getStaticPaths() {
   const cases = await getCollection('cases');
-  return cases.map((caseEntry) => ({
-    params: { slug: caseEntry.slug },
-    props: { caseEntry },
-  }));
+  const langs = ['en', 'pt-BR'] as const;
+  return cases.flatMap((caseEntry) =>
+    langs.map((lang) => ({
+      params: { lang, slug: caseEntry.slug },
+      props: { caseEntry },
+    }))
+  );
 }
 
 interface Props {
@@ -20,19 +23,22 @@ const { caseEntry } = Astro.props;
 const { Content } = await caseEntry.render();
 const { title, titleEn, summary, summaryEn, category, density, repo, proprietary, pubDate } = caseEntry.data;
 
-const formattedDate = pubDate.toLocaleDateString('pt-BR', {
+const { lang } = Astro.params as { lang: 'en' | 'pt-BR' };
+const _seg = lang;
+const lp = (p: string) => `/${_seg === 'pt-BR' ? 'pt-BR' : 'en'}${p}`;
+const formattedDate = pubDate.toLocaleDateString(_seg === 'pt-BR' ? 'pt-BR' : 'en-US', {
   year: 'numeric',
   month: 'long',
   day: 'numeric',
 });
 ---
 
-<Layout title={`${title} — Case Study | ${siteConfig.title}`}>
-  <Header title={siteConfig.title} />
+<Layout lang={lang} title={`${title} — Case Study | ${siteConfig.title}`}>
+  <Header title={siteConfig.title} lang={lang} />
   <main class="pt-28 pb-16 px-4 sm:px-6 lg:px-8">
     <article class="max-w-3xl mx-auto">
       <a
-        href="/cases"
+        href={lp('/cases')}
         class="inline-flex items-center gap-2 text-sm font-semibold mb-8 transition-colors"
         style="color: var(--text-secondary);"
       >

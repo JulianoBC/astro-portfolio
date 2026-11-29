@@ -1,17 +1,21 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import Header from '../../components/header/Header.astro';
-import CaseCard from '../../components/cases/CaseCard.astro';
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'pt-BR' } }];
+}
+const { lang } = Astro.params as { lang: 'en' | 'pt-BR' };
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/header/Header.astro';
+import CaseCard from '../../../components/cases/CaseCard.astro';
 import { getCollection } from 'astro:content';
-import { siteConfig } from '../../config/site';
+import { siteConfig } from '../../../config/site';
 
 const cases = (await getCollection('cases')).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
 ---
 
-<Layout title={`Cases — ${siteConfig.title}`}>
-  <Header title={siteConfig.title} />
+<Layout lang={lang} title={`Cases — ${siteConfig.title}`}>
+  <Header title={siteConfig.title} lang={lang} />
   <main class="pt-28 pb-16 px-4 sm:px-6 lg:px-8">
     <div class="max-w-6xl mx-auto">
       <header class="mb-12 text-center">
