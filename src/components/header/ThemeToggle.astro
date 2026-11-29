@@ -85,35 +85,47 @@
 <script>
   const VALID_THEMES = ['light', 'dark'];
   const ATTRACT_INTERVAL_MS = 5000;
+  const ATTRACT_SWAPS = 4;
 
   document.addEventListener('alpine:init', () => {
     Alpine.data('themeToggle', () => ({
       theme: 'light',
-      neobrutal: false,
+      neobrutal: true,
       attractTimer: null,
+      savedTheme: 'light',
+      savedNeobrutal: false,
 
       init() {
-        const chosen = localStorage.getItem('theme-chosen') === 'true';
+        // Preferencia salva lida ANTES do modo atracao comecar
         const saved = localStorage.getItem('theme');
-        this.theme = chosen && VALID_THEMES.includes(saved)
+        this.savedTheme = VALID_THEMES.includes(saved)
           ? saved
-          : 'light';
-        if (!chosen) {
-          this.theme = 'light';
-        } else if (!VALID_THEMES.includes(saved)) {
-          this.theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        }
-        const nbSaved = localStorage.getItem('neobrutal');
-        this.neobrutal = chosen ? nbSaved === 'true' : true;
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        this.savedNeobrutal = localStorage.getItem('neobrutal') === 'true';
+
+        // Estado inicial = modo atracao (ja aplicado pelo anti-FOUC)
+        this.theme = 'light';
+        this.neobrutal = true;
         this.applyTheme();
 
-        // Modo atracao: alterna claro/escuro a cada 5s ate o usuario escolher um tema
-        if (!chosen) {
-          this.attractTimer = setInterval(() => {
-            this.theme = this.theme === 'dark' ? 'light' : 'dark';
-            this.applyTheme();
-          }, ATTRACT_INTERVAL_MS);
+        // Alterna claro/escuro 4x e depois assenta na preferencia do usuario
+        let swaps = 0;
+        this.attractTimer = setInterval(() => {
+          this.theme = this.theme === 'dark' ? 'light' : 'dark';
+          this.applyTheme();
+          swaps += 1;
+          if (swaps >= ATTRACT_SWAPS) this.finishAttract();
+        }, ATTRACT_INTERVAL_MS);
+      },
+
+      finishAttract() {
+        if (this.attractTimer) {
+          clearInterval(this.attractTimer);
+          this.attractTimer = null;
         }
+        this.theme = this.savedTheme;
+        this.neobrutal = this.savedNeobrutal;
+        this.applyTheme();
       },
 
       stopAttract() {
@@ -121,21 +133,25 @@
           clearInterval(this.attractTimer);
           this.attractTimer = null;
         }
-        localStorage.setItem('theme-chosen', 'true');
+      },
+
+      persist() {
+        localStorage.setItem('theme', this.theme);
+        localStorage.setItem('neobrutal', String(this.neobrutal));
       },
 
       toggleBase() {
         this.stopAttract();
         this.theme = this.theme === 'dark' ? 'light' : 'dark';
         this.applyTheme();
-        localStorage.setItem('theme', this.theme);
+        this.persist();
       },
 
       toggleNeobrutal() {
         this.stopAttract();
         this.neobrutal = !this.neobrutal;
         this.applyTheme();
-        localStorage.setItem('neobrutal', String(this.neobrutal));
+        this.persist();
       },
 
       applyTheme() {
