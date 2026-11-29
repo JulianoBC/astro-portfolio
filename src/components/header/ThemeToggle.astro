@@ -1,20 +1,12 @@
 ---
-const THEMES = ['light', 'dark', 'neobrutal'] as const;
-type Theme = (typeof THEMES)[number];
-
-const THEME_META: Record<Theme, { label: string; next: string }> = {
-  light: { label: 'Claro', next: 'Escuro' },
-  dark: { label: 'Escuro', next: 'Neobrutal' },
-  neobrutal: { label: 'Neobrutal', next: 'Claro' },
-};
 ---
 
-<div x-data="themeToggle()" x-init="init()">
+<div x-data="themeToggle()" x-init="init()" class="theme-toggles">
   <button
-    @click="cycle()"
+    @click="toggleBase()"
     class="theme-toggle"
-    :aria-label="'Tema atual: ' + currentLabel + '. Ativar: ' + nextLabel"
-    :title="'Tema: ' + currentLabel + ' → ' + nextLabel"
+    :aria-label="theme === 'dark' ? 'Mudar para tema claro' : 'Mudar para tema escuro'"
+    :title="theme === 'dark' ? 'Tema escuro → claro' : 'Tema claro → escuro'"
   >
     <span x-show="theme === 'light'" class="theme-icon" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -34,7 +26,17 @@ const THEME_META: Record<Theme, { label: string; next: string }> = {
         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
       </svg>
     </span>
-    <span x-show="theme === 'neobrutal'" class="theme-icon theme-icon-nb" aria-hidden="true">
+  </button>
+
+  <button
+    @click="toggleNeobrutal()"
+    class="theme-toggle theme-toggle-nb"
+    :class="{ 'is-active': neobrutal }"
+    :aria-pressed="neobrutal"
+    :aria-label="neobrutal ? 'Desativar tema neobrutalismo' : 'Ativar tema neobrutalismo'"
+    :title="neobrutal ? 'Neobrutalismo: ativo' : 'Neobrutalismo: inativo'"
+  >
+    <span class="theme-icon" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
         <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
@@ -46,6 +48,12 @@ const THEME_META: Record<Theme, { label: string; next: string }> = {
 </div>
 
 <style>
+  .theme-toggles {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
   .theme-toggle {
     background: none;
     border: none;
@@ -56,11 +64,15 @@ const THEME_META: Record<Theme, { label: string; next: string }> = {
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    transition: background-color 0.3s ease;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   .theme-toggle:hover {
     background-color: var(--bg-hover);
+  }
+
+  .theme-toggle-nb.is-active {
+    color: var(--text-accent);
   }
 
   .theme-icon {
@@ -71,42 +83,39 @@ const THEME_META: Record<Theme, { label: string; next: string }> = {
 </style>
 
 <script>
-  const VALID_THEMES = ['light', 'dark', 'neobrutal'];
-  const THEME_LABELS = { light: 'Claro', dark: 'Escuro', neobrutal: 'Neobrutal' };
+  const VALID_THEMES = ['light', 'dark'];
 
   document.addEventListener('alpine:init', () => {
     Alpine.data('themeToggle', () => ({
       theme: 'light',
-
-      get currentLabel() {
-        return THEME_LABELS[this.theme] || this.theme;
-      },
-
-      get nextLabel() {
-        const idx = VALID_THEMES.indexOf(this.theme);
-        const next = VALID_THEMES[(idx + 1) % VALID_THEMES.length];
-        return THEME_LABELS[next] || next;
-      },
+      neobrutal: false,
 
       init() {
         const saved = localStorage.getItem('theme');
-        this.theme = saved && VALID_THEMES.includes(saved)
+        this.theme = VALID_THEMES.includes(saved)
           ? saved
           : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        this.neobrutal = localStorage.getItem('neobrutal') === 'true';
         this.applyTheme();
       },
 
-      cycle() {
-        const idx = VALID_THEMES.indexOf(this.theme);
-        this.theme = VALID_THEMES[(idx + 1) % VALID_THEMES.length];
+      toggleBase() {
+        this.theme = this.theme === 'dark' ? 'light' : 'dark';
         this.applyTheme();
         localStorage.setItem('theme', this.theme);
+      },
+
+      toggleNeobrutal() {
+        this.neobrutal = !this.neobrutal;
+        this.applyTheme();
+        localStorage.setItem('neobrutal', String(this.neobrutal));
       },
 
       applyTheme() {
         const root = document.documentElement;
         root.classList.remove('light', 'dark', 'neobrutal');
         root.classList.add(this.theme);
+        if (this.neobrutal) root.classList.add('neobrutal');
       },
     }));
   });

@@ -26,20 +26,19 @@ const { title } = Astro.props;
     
     <!-- Script inline para prevenir flash de tema (FOUC) -->
     <script is:inline>
-      const VALID_THEMES = ['light', 'dark', 'neobrutal'];
-      const theme = (() => {
-        const saved = typeof localStorage !== 'undefined' && localStorage.getItem('theme');
-        if (saved && VALID_THEMES.includes(saved)) return saved;
-        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          return 'dark';
-        }
-        return 'light';
-      })();
+      const VALID_THEMES = ['light', 'dark'];
+      const saved = typeof localStorage !== 'undefined' && localStorage.getItem('theme');
+      const legacyNb = saved === 'neobrutal';
+      const base = VALID_THEMES.includes(saved) ? saved
+        : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      const nb = localStorage.getItem('neobrutal') === 'true' || legacyNb;
 
       const root = document.documentElement;
       root.classList.remove('light', 'dark', 'neobrutal');
-      root.classList.add(theme);
-      window.localStorage.setItem('theme', theme);
+      root.classList.add(base);
+      if (nb) root.classList.add('neobrutal');
+      window.localStorage.setItem('theme', base);
+      window.localStorage.setItem('neobrutal', String(nb));
     </script>
     <ViewTransitions />
   </head>
