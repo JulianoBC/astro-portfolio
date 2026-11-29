@@ -1,6 +1,8 @@
 ---
 title: "TypeScript Estrito na Prática: Como Eliminar o any e Blindar Contratos de API"
+titleEn: 'Strict TypeScript in Practice: Eliminating any and Hardening API Contracts'
 description: "Estratégias práticas para erradicar o uso de 'any', implementar validação rigorosa nas bordas da aplicação com esquemas em runtime e construir código previsível."
+descriptionEn: 'Practical strategies to eradicate the use of ''any'', implement rigorous validation at application boundaries with runtime schemas, and build predictable code.'
 pubDate: "2026-08-10"
 tags: ["TypeScript", "Boas Práticas", "Tipagem", "Clean Code", "APIs"]
 ---

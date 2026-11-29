@@ -1,6 +1,8 @@
 ---
 title: "Por que Adotei Go para Microsserviços e Ferramentas de Background"
+titleEn: 'Why I Adopted Go for Microservices and Background Tooling'
 description: "Uma análise técnica sobre eficiência de memória, modelo de concorrência com Goroutines e a vantagem de compilar binários estáticos autossuficientes."
+descriptionEn: 'A technical analysis of memory efficiency, the Goroutines concurrency model, and the advantage of self-contained static binaries.'
 pubDate: "2026-10-02"
 tags: ["Go", "Microsserviços", "Concorrência", "Backend", "Performance"]
 ---

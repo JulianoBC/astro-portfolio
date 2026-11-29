@@ -1,8 +1,10 @@
 ---
 title: "Astro in 2025: The Perfect Balance of Performance and Developer Experience"
+titleEn: 'Astro in 2025: The Perfect Balance of Performance and Developer Experience'
 author: "Juliano BC"
 pubDate: "2025-01-22"
 description: "Exploring how Astro has revolutionized web development by combining exceptional performance with an unmatched developer experience"
+descriptionEn: 'Exploring how Astro has revolutionized web development by combining exceptional performance with an unmatched developer experience.'
 tags: ["astro", "performance", "developer-experience", "web-development", "2025"]
 ---
 

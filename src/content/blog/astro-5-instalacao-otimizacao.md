@@ -1,6 +1,8 @@
 ---
 title: 'AstroJS 5.0: Da Instalação à Otimização de Performance'
+titleEn: 'AstroJS 5.0: From Installation to Performance Optimization'
 description: 'Um guia completo sobre como iniciar com AstroJS e otimizar seu projeto para máxima performance'
+descriptionEn: 'A complete guide on getting started with AstroJS and optimizing your project for maximum performance.'
 pubDate: '2024-01-15'
 heroImage: '/blog/astro-5.webp'
 category: 'Astro'

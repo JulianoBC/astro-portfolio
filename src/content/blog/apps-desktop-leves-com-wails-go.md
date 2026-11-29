@@ -1,6 +1,8 @@
 ---
 title: "Criando Aplicações Desktop Ultraleves com Wails (Go + Web)"
+titleEn: 'Creating Ultra-Light Desktop Apps with Wails (Go + Web)'
 description: "Por que o Wails é a alternativa moderna ao Electron para construir ferramentas de desktop com interfaces web ricas e a performance nativa de Go."
+descriptionEn: 'Why Wails is the modern alternative to Electron for building desktop tools with rich web interfaces and native Go performance.'
 pubDate: "2026-08-30"
 tags: ["Wails", "Go", "Desktop", "Performance", "Webview"]
 ---

@@ -1,6 +1,8 @@
 ---
 title: "Performance de Banco de Dados: Eliminando Gargalos N+1 e Otimizando Projeções"
+titleEn: 'Database Performance: Eliminating N+1 Bottlenecks and Optimizing Projections'
 description: "Identifique e corrija os principais erros de performance em ORMs e queries SQL: o problema do N+1, armadilhas de Lazy Loading e o impacto de projeções específicas de dados."
+descriptionEn: 'Identify and fix the main performance mistakes in ORMs and SQL queries: the N+1 problem, Lazy Loading traps, and the impact of data-specific projections.'
 pubDate: "2026-07-25"
 tags: ["SQL", "Banco de Dados", "Performance", "Arquitetura", "Backend"]
 ---

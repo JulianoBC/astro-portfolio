@@ -1,8 +1,10 @@
 ---
 title: "Astro's Market Dominance: 2025 Adoption Trends and Future Outlook"
+titleEn: 'Astro''s Market Dominance: 2025 Adoption Trends and Future Outlook'
 author: "Juliano BC"
 pubDate: "2025-01-22"
 description: "Analyzing Astro's growing market share, adoption trends, and predictions for the future of web development"
+descriptionEn: 'Analyzing Astro''s growing market share, adoption trends, and predictions for the future of web development.'
 tags: ["astro", "market-trends", "future", "web-development", "adoption"]
 ---
 

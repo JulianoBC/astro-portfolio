@@ -1,6 +1,8 @@
 ---
 title: 'Bem-vindo ao meu Blog!'
+titleEn: 'Welcome to my Blog!'
 description: 'Um espaço para compartilhar conhecimento, experiências e aprendizados sobre desenvolvimento web.'
+descriptionEn: 'A space to share knowledge, experiences, and learnings about web development.'
 pubDate: '2023-12-05'
 tags: ['blog', 'desenvolvimento', 'web']
 ---

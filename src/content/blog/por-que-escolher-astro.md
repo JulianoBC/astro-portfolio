@@ -1,6 +1,8 @@
 ---
 title: "Por que escolher Astro.js para seu próximo site?"
+titleEn: 'Why choose Astro.js for your next website?'
 description: "Descubra como o Astro.js pode tornar seu site mais rápido, mais fácil de manter e mais eficiente em termos de custos."
+descriptionEn: 'Discover how Astro.js can make your site faster, easier to maintain, and more cost-efficient.'
 pubDate: "2025-01-22"
 tags: ["Astro.js", "Performance", "Web Development", "Português"]
 ---

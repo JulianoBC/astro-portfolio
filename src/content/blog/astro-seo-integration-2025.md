@@ -1,8 +1,10 @@
 ---
 title: "Mastering SEO with Astro: A 2025 Guide to Modern Web Integration"
+titleEn: 'Mastering SEO with Astro: A 2025 Guide to Modern Web Integration'
 author: "Juliano BC"
 pubDate: "2025-01-22"
 description: "An in-depth look at Astro's SEO capabilities and its seamless integration with modern web development tools in 2025"
+descriptionEn: 'An in-depth look at Astro''s SEO capabilities and its seamless integration with modern web development tools in 2025.'
 tags: ["astro", "seo", "integration", "web-development", "tools"]
 ---
 

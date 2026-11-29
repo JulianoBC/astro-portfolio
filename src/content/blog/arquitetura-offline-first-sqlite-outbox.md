@@ -1,6 +1,8 @@
 ---
 title: "Arquitetura Offline-First: Sincronizando SQLite Local com Nuvem via Outbox Pattern"
+titleEn: 'Offline-First Architecture: Syncing Local SQLite with the Cloud via Outbox Pattern'
 description: "Como projetar sistemas de alta disponibilidade que operam com zero latência localmente e sincronizam dados com a nuvem de forma resiliente usando SQLite e Transactional Outbox."
+descriptionEn: 'How to design highly available systems that run with zero local latency and sync data to the cloud resiliently using SQLite and Transactional Outbox.'
 pubDate: "2026-10-15"
 tags: ["Arquitetura", "SQLite", "Go", "Offline-First", "PostgreSQL"]
 ---

@@ -1,6 +1,8 @@
 ---
 title: "Astro 5 + Alpine.js: A Morte do Overhead de SPAs para a Maioria dos Projetos"
+titleEn: 'Astro 5 + Alpine.js: Killing SPA Overhead for Most Projects'
 description: "Como alcançar notas máximas no Core Web Vitals combinando a Arquitetura de Ilhas do Astro 5 com micro-estados reativos via Alpine.js sem carregar bundles pesados."
+descriptionEn: 'How to hit top Core Web Vitals by combining Astro 5 Islands Architecture with reactive micro-states via Alpine.js — without heavy bundles.'
 pubDate: "2026-09-18"
 tags: ["Astro", "Alpine.js", "Performance", "Web Development", "Frontend"]
 ---
