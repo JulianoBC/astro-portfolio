@@ -1,3 +1,12 @@
 {
-  "buildCommand": "npm run build"
+  "buildCommand": "npm run build",
+  "redirects": [
+    { "source": "/", "destination": "/en/", "permanent": false },
+    { "source": "/blog", "destination": "/en/blog/", "permanent": false },
+    { "source": "/blog/:path*", "destination": "/en/blog/:path*", "permanent": false },
+    { "source": "/cases", "destination": "/en/cases/", "permanent": false },
+    { "source": "/cases/:path*", "destination": "/en/cases/:path*", "permanent": false },
+    { "source": "/contact", "destination": "/en/contact/", "permanent": false },
+    { "source": "/about", "destination": "/en/#about", "permanent": false }
+  ]
 }
