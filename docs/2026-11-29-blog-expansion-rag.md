@@ -17,19 +17,19 @@ Destino: `src/content/blog/` (PT) + `src/content/blogEn/` (EN) — posts nascem 
 
 | Slug proposto | Fonte | Ângulo do post | Por que primeiro |
 |---|---|---|---|
-| `orquestracao-pagamentos-multigateway` | `02-payment-resilience.md` | "Todo mundo integra UMA gateway. Produção com 3+ expõe o que tutorial não mostra" — idempotência cross-provider, fallback só em falha transitória, webhook dedup, soft-cancel | Fintech = dor de recrutador; case `/cases/payment-orchestration` já linka tollgate |
-| `licenciamento-self-update-ed25519` | `03-licensing-distribution.md` | Eng. de supply-chain do zero: catálogo assinado → download → verificação → swap atômico → health check → rollback | É o que VS Code/browsers fazem; raríssimo ver do zero em Go |
-| `ia-local-governada-trust-tiers` | `05-ai-local-llm-governance.md` | Governar IA como disciplina de engenharia: trust tiers ALLOW/ASK/DENY, reflexão episódica, LGPD | AI governance é o tema mais buscado de 2025-2026 |
-| `modernizacao-legado-net-para-go` | `06-legacy-modernization.md` | Migração como disciplina: equivalence mapping antes do código, port big-bang fidelity-first, split de monólito TS | "Legacy modernization" é keyword de contratação sênior |
+| ~~`orquestracao-pagamentos-multigateway`~~ ✅ | `02-payment-resilience.md` | "Todo mundo integra UMA gateway. Produção com 3+ expõe o que tutorial não mostra" — idempotência cross-provider, fallback só em falha transitória, webhook dedup, soft-cancel | Fintech = dor de recrutador; case `/cases/payment-orchestration` já linka tollgate |
+| ~~`licenciamento-self-update-ed25519`~~ ✅ | `03-licensing-distribution.md` | Eng. de supply-chain do zero: catálogo assinado → download → verificação → swap atômico → health check → rollback | É o que VS Code/browsers fazem; raríssimo ver do zero em Go |
+| ~~`ia-local-governada-trust-tiers`~~ ✅ | `05-ai-local-llm-governance.md` | Governar IA como disciplina de engenharia: trust tiers ALLOW/ASK/DENY, reflexão episódica, LGPD | AI governance é o tema mais buscado de 2025-2026 |
+| ~~`modernizacao-legado-net-para-go`~~ ✅ | `06-legacy-modernization.md` | Migração como disciplina: equivalence mapping antes do código, port big-bang fidelity-first, split de monólito TS | "Legacy modernization" é keyword de contratação sênior |
 
 ### Tier 2 — bons, mas com overlap parcial
 
 | Slug proposto | Fonte | Nota |
 |---|---|---|
-| `go-modern-craft-synctest-iterseq` | `09-go-engineering-craft.md` | Go 1.24+ patterns; post golang existente é sobre microsserviços, este é craft |
-| `desktop-go-webview2-vs-wails` | `04-desktop-go-webview2.md` | Complementa (não substitui) o post Wails — decisão de arquitetura |
-| `pipelines-automacao-scraping` | `08-pipelines-automation.md` | Nichado; bom para mostrar amplitude |
-| `congelamento-laboratorio-uwf` | `10-edtech-classroom-freeze.md` | Case já existe; post técnico aprofundaria UWF/mTLS |
+| ~~`go-modern-craft-synctest-iterseq`~~ ✅ | `09-go-engineering-craft.md` | Go 1.24+ patterns; post golang existente é sobre microsserviços, este é craft |
+| ~~`desktop-go-webview2-vs-wails`~~ ✅ | `04-desktop-go-webview2.md` | Complementa (não substitui) o post Wails — decisão de arquitetura |
+| ~~`pipelines-automacao-scraping`~~ ✅ | `08-pipelines-automation.md` | Nichado; bom para mostrar amplitude |
+| ~~`congelamento-laboratorio-uwf`~~ ✅ | `10-edtech-classroom-freeze.md` | Case já existe; post técnico aprofundaria UWF/mTLS |
 
 ### Não gerar post
 
