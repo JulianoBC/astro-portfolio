@@ -1,6 +1,8 @@
 ---
 title: "Orquestração de Cobrança Recorrente Multigateway"
+titleEn: "Multigateway Recurring Billing Orchestration"
 summary: "Pipeline de pagamentos para rede de franquias com cobrança recorrente em múltiplas adquirentes — sem dupla cobrança e sem venda perdida por instabilidade."
+summaryEn: "Payment pipeline for a franchise network with recurring billing across multiple acquirers — no double charges, no lost sales from provider instability."
 pubDate: "2026-11-29"
 category: "payments"
 density: ["integer-cents money model", "idempotency keys", "webhook dedup", "smart fallback", "soft-cancel auditing", "schedule semaphore"]

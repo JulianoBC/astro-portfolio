@@ -20,11 +20,11 @@ const formattedDate = pubDate.toLocaleDateString('pt-BR', {
   <div class="flex flex-col gap-3">
     <div class="flex flex-wrap items-center gap-2.5 text-xs text-slate-500 dark:text-slate-400">
       <span class="bg-blue-600 text-white px-2.5 py-1 rounded-md text-xs font-semibold shadow-sm">
-        ★ Em destaque
+        ★ <span data-translate-key="blog.featured">Em destaque</span>
       </span>
       {readingTime && (
         <span class="inline-flex items-center gap-1 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/60 px-2.5 py-0.5 rounded-md font-semibold text-xs">
-          ⏱️ {readingTime} min de leitura
+          ⏱️ {readingTime} <span data-translate-key="blog.minRead">min de leitura</span>
         </span>
       )}
       <span>•</span>

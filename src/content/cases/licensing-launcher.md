@@ -1,6 +1,8 @@
 ---
 title: "Licenciamento Próprio e Distribuição Self-Update"
+titleEn: "Self-Licensing & Self-Updating Distribution"
 summary: "Stack completo de licenciamento e distribuição para ecossistema de software desktop — catálogos assinados, licenças offline, trials e rollback automático."
+summaryEn: "Complete licensing and distribution stack for a desktop software ecosystem — signed catalogs, offline licenses, trials, and automatic rollback."
 pubDate: "2026-11-29"
 category: "licensing"
 density: ["Ed25519 signatures", "offline license verification", "machine fingerprint", "atomic version swap", "fail-closed webhooks", "supply-chain integrity"]

@@ -14,7 +14,9 @@ const casesCollection = defineCollection({
   type: 'content',
   schema: z.object({
     title: z.string(),
+    titleEn: z.string().optional(),
     summary: z.string(),
+    summaryEn: z.string().optional(),
     pubDate: z.coerce.date(),
     category: z.string(),
     density: z.array(z.string()).default([]),

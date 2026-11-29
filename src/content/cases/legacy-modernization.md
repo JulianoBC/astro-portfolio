@@ -1,6 +1,8 @@
 ---
 title: "Modernização de Legado — Port .NET→Go e Refactor de Monólito TS"
+titleEn: "Legacy Modernization — .NET→Go Port & TS Monolith Refactor"
 summary: "Duas modernizações em produção sem parar a operação: port .NET → Go com ~80% de reuso verificado e split seguro de módulos de mil linhas."
+summaryEn: "Two production modernizations without downtime: a .NET → Go port with ~80% verified reuse and a safe split of thousand-line modules."
 pubDate: "2026-11-29"
 category: "legacy"
 density: ["fidelity-first migration", "equivalence mapping", "barrel exports", "layered verification", "contract preservation"]

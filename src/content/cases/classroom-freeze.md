@@ -1,6 +1,8 @@
 ---
 title: "Lockdown de Laboratório — Modo Prova para Salas de Informática"
+titleEn: "Classroom Lockdown — Exam Mode for Computer Labs"
 summary: "Sistema de supervisão que transforma PCs Windows comuns em ambiente controlado de prova — SO congelado, rede filtrada e reversível."
+summaryEn: "Supervision system that turns ordinary Windows PCs into a controlled exam environment — frozen OS, filtered network, fully reversible."
 pubDate: "2026-11-29"
 category: "edtech"
 density: ["OS write-filter freeze", "mTLS device identity", "real-time frame broadcast", "policy reversibility", "privacy-preserving monitoring", "WoL fleet control"]

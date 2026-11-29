@@ -1,202 +1,162 @@
 ---
 import { siteConfig } from "../../config/site";
+
+const langCodes = siteConfig.supportedLanguages.map((l) => l.code);
+const defaultLang = langCodes[0] ?? "en";
 ---
 
-<button id="language-toggle" class="language-toggle" aria-label="Toggle language">
-  {siteConfig.supportedLanguages.map((lang, idx) => (
-    <>
-      <div class="lang-option" data-lang={lang.code}>
-        <span class="lang-text">{lang.label}</span>
-      </div>
-      {idx < siteConfig.supportedLanguages.length - 1 && (
-        <span class="lang-separator">/</span>
-      )}
-    </>
-  ))}
+<button
+  id="language-toggle"
+  class="language-toggle"
+  aria-label="Switch language"
+  title="Switch language"
+>
+  <svg class="lang-globe" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"></circle>
+    <line x1="2" y1="12" x2="22" y2="12"></line>
+    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+  </svg>
+  <span id="lang-label" class="lang-label">{defaultLang === "pt-BR" ? "PT" : "EN"}</span>
+  <svg class="lang-chevron" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <polyline points="6 9 12 15 18 9"></polyline>
+  </svg>
 </button>
 
 <style>
   .language-toggle {
     background: none;
-    border: none;
-    color: var(--text-color);
+    border: 1px solid var(--border-color-light);
+    color: var(--text-secondary);
     cursor: pointer;
-    padding: 0.3rem;
-    font-size: 0.9rem;
-    font-weight: 500;
-    display: flex;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    transition: all 0.3s ease;
-    position: relative;
+    gap: 0.35rem;
     border-radius: 8px;
+    transition: all 0.25s ease;
   }
 
   .language-toggle:hover {
     background: var(--bg-hover);
-    box-shadow: 0 0 0 1px var(--border-color);
+    color: var(--text-primary);
+    border-color: var(--border-color);
   }
 
-  .lang-option {
-    display: flex;
-    align-items: center;
-    padding: 0.4rem 0.6rem;
-    border-radius: 4px;
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
+  .lang-globe {
+    opacity: 0.8;
   }
 
-  .lang-option:hover {
-    background: var(--bg-hover-light);
+  .lang-label {
+    min-width: 1.6em;
+    text-align: center;
   }
 
-  .lang-option::before {
-    content: '';
-    position: absolute;
-    top: -5px;
-    left: 0;
-    right: 0;
-    height: 16px;
-    background-position: center;
-    background-size: contain;
-    background-repeat: no-repeat;
-    opacity: 0.7;
-    transition: all 0.3s ease;
+  .lang-chevron {
+    opacity: 0.6;
+    transition: transform 0.25s ease;
   }
 
-  .lang-option[data-lang="pt-BR"]::before {
-    background-image: url('/flags/br.svg');
-  }
-
-  .lang-option[data-lang="en"]::before {
-    background-image: url('/flags/us.svg');
-  }
-
-  .lang-text {
-    opacity: 0.9;
-    transition: all 0.3s ease;
-    position: relative;
-    z-index: 2;
-    color: var(--text-color);
-    font-weight: 500;
-  }
-
-  .lang-text.current {
-    opacity: 1;
-    font-weight: 600; /* Reverted weight */
-    /* Color and text-decoration reverted to default */
-  }
-
-  .lang-option:has(.current) {
-    background: var(--bg-hover);
-  }
-
-  .lang-option:has(.current)::before {
-    opacity: 0.9;
-  }
-
-  .lang-option:hover::before {
-    opacity: 1;
-  }
-
-  .lang-separator {
-    opacity: 0.5;
-    margin: 0 0.25rem;
-    user-select: none;
-  }
-
-  :root {
-    --bg-hover: rgba(128, 128, 128, 0.1);
-    --bg-hover-light: rgba(128, 128, 128, 0.05);
-    --border-color: rgba(128, 128, 128, 0.2);
-  }
-
-  .dark {
-    --bg-hover: rgba(255, 255, 255, 0.1);
-    --bg-hover-light: rgba(255, 255, 255, 0.05);
-    --border-color: rgba(255, 255, 255, 0.2);
+  .language-toggle:hover .lang-chevron {
+    transform: translateY(1px);
   }
 </style>
 
-<script>
-  const languageToggle = document.getElementById('language-toggle');
-  const ptBrOption = languageToggle?.querySelector('[data-lang="pt-BR"]');
-  const engOption = languageToggle?.querySelector('[data-lang="en"]');
-  const langOptions = Array.from(languageToggle?.querySelectorAll('.lang-option') || []);
-  const langTexts = langOptions.map(opt => opt.querySelector('.lang-text'));
+<script define:vars={{ langCodes, defaultLang }}>
+  const languageToggle = document.getElementById("language-toggle");
+  const langLabel = document.getElementById("lang-label");
 
+  const LANG_LABELS = { "pt-BR": "PT", en: "EN" };
   let currentTranslations = {};
 
-  // Fetches translations for the given language
-  async function loadTranslations(lang: string): Promise<Record<string, string>> {
+  function normalizeLang(lang) {
+    return langCodes.includes(lang) ? lang : defaultLang;
+  }
+
+  function currentLang() {
+    return normalizeLang(localStorage.getItem("language") || defaultLang);
+  }
+
+  async function loadTranslations(lang) {
     try {
       const response = await fetch(`/locales/${lang}.json`);
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-      const translations = await response.json() as Record<string, string>;
-      currentTranslations = translations;
-      translatePage();
-      return translations;
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      currentTranslations = await response.json();
+      window.__i18n = currentTranslations;
     } catch (error) {
-      console.error('Error loading translation file:', error);
+      console.error("Error loading translation file:", error);
       currentTranslations = {};
-      return {};
     }
+    translatePage(lang);
   }
 
-  // Updates text content of elements with data-translate-key
-  function translatePage() {
-    document.querySelectorAll('[data-translate-key]').forEach(element => {
-      const key = element.getAttribute('data-translate-key');
-      if (key && (currentTranslations as Record<string, string>)[key]) {
-        element.textContent = (currentTranslations as Record<string, string>)[key];
+  function translatePage(lang) {
+    document.querySelectorAll("[data-translate-key]").forEach((element) => {
+      const key = element.getAttribute("data-translate-key");
+      const value = key && currentTranslations[key];
+      if (!value) return;
+      // Valores com markup (ex.: <strong>) preservam HTML; texto puro usa textContent
+      if (value.includes("<")) {
+        element.innerHTML = value;
+      } else {
+        element.textContent = value;
       }
+    });
+
+    // Atributos traduziveis (placeholder, aria-label, title...)
+    document.querySelectorAll("[data-translate-attr]").forEach((element) => {
+      element.getAttribute("data-translate-attr").split(";").forEach((pair) => {
+        const [attr, key] = pair.split(":");
+        const value = key && currentTranslations[key.trim()];
+        if (attr && value) element.setAttribute(attr.trim(), value);
+      });
+    });
+
+    // Atributos ARIA traduziveis
+    document.querySelectorAll("[data-translate-aria]").forEach((element) => {
+      const key = element.getAttribute("data-translate-aria");
+      const value = key && currentTranslations[key];
+      if (value) element.setAttribute("aria-label", value);
+    });
+
+    // Elementos bilíngues inline (ex.: titulos de cases com titleEn/summaryEn)
+    document.querySelectorAll("[data-i18n-pt]").forEach((element) => {
+      const pt = element.getAttribute("data-i18n-pt");
+      const en = element.getAttribute("data-i18n-en") || pt;
+      element.textContent = lang === "en" ? en : pt;
     });
   }
 
-  // Updates the UI of the toggle button itself
-  function updateToggleUI(lang: string) {
-    langOptions.forEach((opt, idx) => {
-      const code = opt.getAttribute('data-lang');
-      if (langTexts[idx]) {
-        if (code === lang) {
-          langTexts[idx].classList.add('current');
-        } else {
-          langTexts[idx].classList.remove('current');
-        }
-      }
+  function setLanguage(lang) {
+    lang = normalizeLang(lang);
+    localStorage.setItem("language", lang);
+    document.documentElement.setAttribute("lang", lang);
+    if (langLabel) langLabel.textContent = LANG_LABELS[lang] || lang;
+    loadTranslations(lang);
+  }
+
+  function otherLang(lang) {
+    const idx = langCodes.indexOf(lang);
+    return langCodes[(idx + 1) % langCodes.length] || defaultLang;
+  }
+
+  if (languageToggle) {
+    languageToggle.addEventListener("click", () => {
+      setLanguage(otherLang(currentLang()));
     });
   }
 
-  // Sets the language, saves it, updates UI, and loads translations
-  function setLanguage(lang: string) {
-    localStorage.setItem('language', lang);
-    document.documentElement.setAttribute('lang', lang);
-    updateToggleUI(lang);
-    loadTranslations(lang); // Load and apply translations
-  }
-
-  // Add click listeners
-  langOptions.forEach(opt => {
-    const code = opt.getAttribute('data-lang');
-    if (code) {
-      opt.addEventListener('click', () => setLanguage(code));
-    }
-  });
-
-  // Initialize on page load
   function initializeLanguage() {
-    const savedLang = localStorage.getItem('language') || 'pt-BR';
-    document.documentElement.setAttribute('lang', savedLang);
-    updateToggleUI(savedLang);
-    loadTranslations(savedLang); // Load initial translations
+    const lang = currentLang();
+    document.documentElement.setAttribute("lang", lang);
+    if (langLabel) langLabel.textContent = LANG_LABELS[lang] || lang;
+    loadTranslations(lang);
   }
 
-  // Run initialization when the DOM is ready
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initializeLanguage);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeLanguage);
   } else {
     initializeLanguage();
   }

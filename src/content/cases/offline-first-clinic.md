@@ -1,6 +1,8 @@
 ---
 title: "Plataforma Clínica Offline-First"
+titleEn: "Offline-First Clinic Platform"
 summary: "Sistema de gestão clínica que opera a 100% durante quedas de internet e reconcilia tudo automaticamente quando a conexão volta."
+summaryEn: "Clinical management system that runs at 100% during internet outages and reconciles everything automatically when connectivity returns."
 pubDate: "2026-11-29"
 category: "offline-first"
 density: ["edge runtime", "transactional outbox", "LWW", "tombstone anti-resurrection", "dead-letter queue", "self-healing updates", "LGPD data residency"]

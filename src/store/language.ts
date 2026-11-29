@@ -1,6 +1,6 @@
 type Language = 'pt-BR' | 'en';
 
-let currentLanguage: Language = (localStorage.getItem('language') as Language) || 'pt-BR';
+let currentLanguage: Language = (typeof localStorage !== 'undefined' && (localStorage.getItem('language') as Language)) || 'en';
 
 const subscribers: Array<(lang: Language) => void> = [];
 

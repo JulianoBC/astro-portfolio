@@ -1,6 +1,8 @@
 ---
 title: "IA Local Governada — Copilot de Mensageria sem Exposição em Nuvem"
+titleEn: "Governed Local AI — Cloud-Free Messaging Copilot"
 summary: "Assistente de mensageria que extrai compromissos e sugere follow-ups — 100% em inferência local, governado por trust tiers determinísticos."
+summaryEn: "Messaging assistant that extracts commitments and suggests follow-ups — 100% local inference, governed by deterministic trust tiers."
 pubDate: "2026-11-29"
 category: "ai"
 density: ["on-premise LLM", "trust tiers ALLOW/ASK/DENY", "episodic reflection", "anti-ban dispatch", "deterministic guardrails", "LGPD"]

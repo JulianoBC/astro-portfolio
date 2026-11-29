@@ -49,7 +49,7 @@ const formattedDate = post.data.pubDate.toLocaleDateString('pt-BR', {
         <svg class="w-4 h-4 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
         </svg>
-        <span>Voltar para todos os artigos</span>
+        <span data-translate-key="blog.back">Voltar para todos os artigos</span>
       </a>
     </div>
 
@@ -71,7 +71,7 @@ const formattedDate = post.data.pubDate.toLocaleDateString('pt-BR', {
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
           </svg>
-          <span>{readingTime} min de leitura</span>
+          <span>{readingTime} <span data-translate-key="blog.minRead">min de leitura</span></span>
         </span>
 
         <span class="text-slate-400 dark:text-slate-600 hidden sm:inline">•</span>
@@ -124,7 +124,7 @@ const formattedDate = post.data.pubDate.toLocaleDateString('pt-BR', {
               <svg id="copy-link-icon" class="w-4 h-4 text-slate-500 dark:text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
               </svg>
-              <span id="copy-link-text">Copiar Link</span>
+              <span id="copy-link-text" data-translate-key="blog.copyLink">Copiar Link</span>
             </button>
 
             <!-- LinkedIn -->
@@ -189,7 +189,7 @@ const formattedDate = post.data.pubDate.toLocaleDateString('pt-BR', {
         id="scroll-to-top-post"
         class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors cursor-pointer"
       >
-        <span>Voltar ao topo</span>
+        <span data-translate-key="blog.backTop">Voltar ao topo</span>
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
         </svg>
@@ -276,7 +276,7 @@ const formattedDate = post.data.pubDate.toLocaleDateString('pt-BR', {
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
         </svg>
-        <span>Copiar</span>
+        <span data-translate-key="blog.copy">Copiar</span>
       `;
 
       copyBtn.addEventListener('click', async () => {
@@ -287,7 +287,7 @@ const formattedDate = post.data.pubDate.toLocaleDateString('pt-BR', {
             <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
             </svg>
-            <span class="text-emerald-400 font-semibold">Copiado!</span>
+            <span class="text-emerald-400 font-semibold" data-translate-key="blog.copied">Copiado!</span>
           `;
           copyBtn.classList.add('bg-emerald-950/60', 'border', 'border-emerald-600/50');
           setTimeout(() => {
@@ -295,7 +295,7 @@ const formattedDate = post.data.pubDate.toLocaleDateString('pt-BR', {
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
               </svg>
-              <span>Copiar</span>
+              <span data-translate-key="blog.copy">Copiar</span>
             `;
             copyBtn.classList.remove('bg-emerald-950/60', 'border', 'border-emerald-600/50');
           }, 2000);
@@ -348,10 +348,10 @@ const formattedDate = post.data.pubDate.toLocaleDateString('pt-BR', {
       copyLinkBtn.addEventListener('click', async () => {
         try {
           await navigator.clipboard.writeText(window.location.href);
-          copyLinkText.textContent = 'Link Copiado!';
+          copyLinkText.textContent = (window.__i18n && window.__i18n['blog.linkCopied']) || 'Link Copiado!';
           copyLinkBtn.classList.add('text-emerald-600', 'dark:text-emerald-400', 'border-emerald-500');
           setTimeout(() => {
-            copyLinkText.textContent = 'Copiar Link';
+            copyLinkText.textContent = (window.__i18n && window.__i18n['blog.copyLink']) || 'Copiar Link';
             copyLinkBtn.classList.remove('text-emerald-600', 'dark:text-emerald-400', 'border-emerald-500');
           }, 2000);
         } catch (err) {

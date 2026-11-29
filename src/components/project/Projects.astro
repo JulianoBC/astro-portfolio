@@ -9,14 +9,14 @@ const cases = (await getCollection('cases')).sort(
 <section class="projects" id="projects">
   <div class="container mx-auto px-4">
     <div class="projects-header">
-      <p class="projects-kicker">cases / produção</p>
-      <h2 class="section-title text-3xl font-bold mb-2">Projetos & Case Studies</h2>
-      <p class="projects-subtitle">
+      <p class="projects-kicker" data-translate-key="projects.kicker">cases / produção</p>
+      <h2 class="section-title text-3xl font-bold mb-2" data-translate-key="projects.title">Projetos & Case Studies</h2>
+      <p class="projects-subtitle" data-translate-key="projects.subtitle">
         Sistemas reais documentados em nível de decisão — cada case mostra o problema,
         a arquitetura e os trade-offs assumidos.
       </p>
       <a href="/cases" class="projects-all-link">
-        Ver todos os cases
+        <span data-translate-key="projects.all">Ver todos os cases</span>
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
     </div>
@@ -33,9 +33,9 @@ const cases = (await getCollection('cases')).sort(
             <p class="project-description">{caseEntry.data.summary}</p>
             <div class="project-card-footer">
               <span class="project-density-count">
-                {caseEntry.data.density.length} conceitos de engenharia
+                {caseEntry.data.density.length} <span data-translate-key="projects.concepts">conceitos de engenharia</span>
               </span>
-              <span class="project-link">Abrir case →</span>
+              <span class="project-link" data-translate-key="projects.openCase">Abrir case →</span>
             </div>
           </article>
         </a>

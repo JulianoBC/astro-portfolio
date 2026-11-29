@@ -6,7 +6,7 @@ interface Props {
 }
 
 const { caseEntry } = Astro.props;
-const { title, summary, category, density, repo, proprietary } = caseEntry.data;
+const { title, titleEn, summary, summaryEn, category, density, repo, proprietary } = caseEntry.data;
 const href = `/cases/${caseEntry.slug}`;
 ---
 
@@ -18,13 +18,13 @@ const href = `/cases/${caseEntry.slug}`;
         {proprietary && <span class="case-badge-nda">NDA</span>}
         {repo && !proprietary && <span class="case-badge-repo">open source</span>}
       </div>
-      <h3 class="case-title">{title}</h3>
+      <h3 class="case-title" data-i18n-pt={title} data-i18n-en={titleEn || title}>{title}</h3>
     </header>
 
-    <p class="case-summary">{summary}</p>
+    <p class="case-summary" data-i18n-pt={summary} data-i18n-en={summaryEn || summary}>{summary}</p>
 
     {density.length > 0 && (
-      <ul class="case-density" aria-label="Conceitos de engenharia">
+      <ul class="case-density" aria-label="Conceitos de engenharia" data-translate-aria="cases.ariaDensity">
         {density.slice(0, 4).map((concept) => (
           <li class="density-chip">{concept}</li>
         ))}
@@ -35,7 +35,7 @@ const href = `/cases/${caseEntry.slug}`;
     )}
 
     <footer class="case-card-footer">
-      <span class="case-cta">Ler case study</span>
+      <span class="case-cta" data-translate-key="cases.readCta">Ler case study</span>
       <svg class="case-arrow" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M5 12h14M12 5l7 7-7 7"/>
       </svg>
