@@ -55,6 +55,36 @@
   --radius: 12px;
 }
 
+/* Neobrutal escuro: mesma linguagem papel/tinta, paleta noturna.
+   Ativado por html.dark.neobrutal — usado pelo modo atracao (auto light<->dark). */
+.dark.neobrutal {
+  --bg-header: rgba(33, 29, 23, 0.92);
+  --bg-body: #211d17;
+  --bg-secondary: #191510;
+  --bg-card: #2b261e;
+  --bg-input: #2b261e;
+  --text-primary: #f0e9dc;
+  --text-secondary: #c9c0ae;
+  --text-hover: #ffffff;
+  --text-accent: #e08a5a; /* rust claro: contraste AA sobre papel escuro */
+  --border-color: #e8e0d0;
+  --border-color-light: rgba(232, 224, 208, 0.2);
+  --bg-hover: rgba(240, 233, 220, 0.08);
+  --card-shadow: 4px 4px 0 rgba(0, 0, 0, 0.55);
+}
+
+/* Fade suave nas trocas de tema (modo atracao e toggles) */
+.neobrutal body,
+.neobrutal article,
+.neobrutal .case-card-inner,
+.neobrutal .project-card-inner,
+.neobrutal header,
+.neobrutal nav,
+.neobrutal section {
+  transition: background-color 0.8s ease, color 0.8s ease,
+    border-color 0.8s ease, box-shadow 0.8s ease;
+}
+
 /* Neobrutal skin: adapta superfícies Tailwind hardcoded ao tema papel.
    Especificidade .neobrutal .classe vence .classe; bloco no fim do arquivo ganha empate de ordem. */
 .neobrutal .bg-white,

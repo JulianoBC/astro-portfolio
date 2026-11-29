@@ -84,28 +84,55 @@
 
 <script>
   const VALID_THEMES = ['light', 'dark'];
+  const ATTRACT_INTERVAL_MS = 5000;
 
   document.addEventListener('alpine:init', () => {
     Alpine.data('themeToggle', () => ({
       theme: 'light',
       neobrutal: false,
+      attractTimer: null,
 
       init() {
+        const chosen = localStorage.getItem('theme-chosen') === 'true';
         const saved = localStorage.getItem('theme');
-        this.theme = VALID_THEMES.includes(saved)
+        this.theme = chosen && VALID_THEMES.includes(saved)
           ? saved
-          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        this.neobrutal = localStorage.getItem('neobrutal') === 'true';
+          : 'light';
+        if (!chosen) {
+          this.theme = 'light';
+        } else if (!VALID_THEMES.includes(saved)) {
+          this.theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        const nbSaved = localStorage.getItem('neobrutal');
+        this.neobrutal = chosen ? nbSaved === 'true' : true;
         this.applyTheme();
+
+        // Modo atracao: alterna claro/escuro a cada 5s ate o usuario escolher um tema
+        if (!chosen) {
+          this.attractTimer = setInterval(() => {
+            this.theme = this.theme === 'dark' ? 'light' : 'dark';
+            this.applyTheme();
+          }, ATTRACT_INTERVAL_MS);
+        }
+      },
+
+      stopAttract() {
+        if (this.attractTimer) {
+          clearInterval(this.attractTimer);
+          this.attractTimer = null;
+        }
+        localStorage.setItem('theme-chosen', 'true');
       },
 
       toggleBase() {
+        this.stopAttract();
         this.theme = this.theme === 'dark' ? 'light' : 'dark';
         this.applyTheme();
         localStorage.setItem('theme', this.theme);
       },
 
       toggleNeobrutal() {
+        this.stopAttract();
         this.neobrutal = !this.neobrutal;
         this.applyTheme();
         localStorage.setItem('neobrutal', String(this.neobrutal));

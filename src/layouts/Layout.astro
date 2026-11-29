@@ -25,11 +25,17 @@ const { title } = Astro.props;
     <!-- Script inline para prevenir flash de tema (FOUC) -->
     <script is:inline>
       const VALID_THEMES = ['light', 'dark'];
-      const saved = typeof localStorage !== 'undefined' && localStorage.getItem('theme');
+      const chosen = localStorage.getItem('theme-chosen') === 'true';
+      const saved = localStorage.getItem('theme');
       const legacyNb = saved === 'neobrutal';
-      const base = VALID_THEMES.includes(saved) ? saved
-        : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      const nb = localStorage.getItem('neobrutal') === 'true' || legacyNb;
+      // Sem escolha previa: modo atracao — neobrutal claro (auto light<->dark ate interacao)
+      const base = chosen
+        ? (VALID_THEMES.includes(saved) ? saved
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'))
+        : 'light';
+      const nb = chosen
+        ? (localStorage.getItem('neobrutal') === 'true' || legacyNb)
+        : true;
 
       const root = document.documentElement;
       root.classList.remove('light', 'dark', 'neobrutal');
