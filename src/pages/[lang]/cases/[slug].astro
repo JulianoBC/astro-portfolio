@@ -20,10 +20,16 @@ interface Props {
 }
 
 const { caseEntry } = Astro.props;
-const { Content } = await caseEntry.render();
-const { title, titleEn, summary, summaryEn, category, density, repo, proprietary, pubDate } = caseEntry.data;
+let { Content } = await caseEntry.render();
 
 const { lang } = Astro.params as { lang: 'en' | 'pt-BR' };
+if (lang === 'en') {
+  const enCases = await getCollection('casesEn');
+  const enCase = enCases.find((c) => c.slug === caseEntry.slug);
+  if (enCase) ({ Content } = await enCase.render());
+}
+const { title, titleEn, summary, summaryEn, category, density, repo, proprietary, pubDate } = caseEntry.data;
+
 const _seg = lang;
 const lp = (p: string) => `/${_seg === 'pt-BR' ? 'pt-BR' : 'en'}${p}`;
 const formattedDate = pubDate.toLocaleDateString(_seg === 'pt-BR' ? 'pt-BR' : 'en-US', {
