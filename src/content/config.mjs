@@ -28,7 +28,18 @@ const casesCollection = defineCollection({
   }),
 });
 
+const blogEnCollection = defineCollection({
+  type: 'content',
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    pubDate: z.coerce.date(),
+    tags: z.array(z.string()),
+  }),
+});
+
 export const collections = {
   blog: blogCollection,
+  blogEn: blogEnCollection,
   cases: casesCollection,
 };

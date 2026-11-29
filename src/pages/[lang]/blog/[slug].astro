@@ -22,10 +22,21 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const { Content } = await post.render();
+let { Content } = await post.render();
+let bodyText = post.body || '';
+
+// Locale EN: se existir versao traduzida do corpo em blog-en, usa ela
+if (lang === 'en') {
+  const enPosts = await getCollection('blogEn');
+  const enPost = enPosts.find((p) => p.slug === post.slug);
+  if (enPost) {
+    ({ Content } = await enPost.render());
+    bodyText = enPost.body || '';
+  }
+}
 
 // Cálculo preciso de tempo de leitura (~200 palavras por minuto)
-const wordCount = (post.body || '').trim().split(/\s+/).filter(Boolean).length;
+const wordCount = bodyText.trim().split(/\s+/).filter(Boolean).length;
 const readingTime = Math.max(1, Math.ceil(wordCount / 200));
 
 const formattedDate = post.data.pubDate.toLocaleDateString('pt-BR', {
