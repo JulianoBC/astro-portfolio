@@ -25,14 +25,14 @@ Data: 2026-11-29 · Repo: `C:\dev\astro-portfolio` · Live: `julianobc.vercel.ap
 
 ## Pendências (ordem sugerida)
 
-### P1 — Corpo EN do post flagship
+### P1 — Corpo EN dos posts [CONCLUIDO 2026-11-29]
 - Arquivo: `src/content/blog/arquitetura-offline-first-sqlite-outbox.md`
 - Criar versão EN do corpo OU converter schema para suportar `contentEn`
 - Abordagem recomendada: collections separadas por locale é overkill; melhor: manter 1 arquivo e adicionar frontmatter `bodyEnFile` ou usar convenção `slug.en.md` com fallback
 - Implementação: em `[lang]/blog/[slug].astro`, se `lang==='en'` e existir `src/content/blogEn/{slug}.md`, renderizar essa collection; senão fallback pro PT
 - Precisa criar collection `blogEn` no `config.mjs` + pasta `src/content/blogEn/`
 
-### P2 — Corpo EN dos cases (6 arquivos)
+### P2 — Corpo EN dos cases [CONCLUIDO 2026-11-29]
 - Mesma estratégia do P1 para `src/content/cases/` → `src/content/cases-en/`
 - Cases têm frontmatter bilíngue (titleEn/summaryEn) mas corpo PT-only
 - Prioridade: `offline-first-clinic`, `payment-orchestration`, `ai-local-copilot` (têm PoC pública = vitrine)
