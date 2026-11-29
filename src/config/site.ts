@@ -39,7 +39,7 @@ export const siteConfig: SiteConfig = {
     { key: "contact", label: "Contato", path: "/contact" }
   ],
   supportedLanguages: [
-    { code: "pt-BR", label: "Português" },
-    { code: "en", label: "English" }
+    { code: "en", label: "English" },
+    { code: "pt-BR", label: "Português" }
   ]
 };
