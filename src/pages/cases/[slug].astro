@@ -1,0 +1,217 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/header/Header.astro';
+import { siteConfig } from '../../config/site';
+
+export async function getStaticPaths() {
+  const cases = await getCollection('cases');
+  return cases.map((caseEntry) => ({
+    params: { slug: caseEntry.slug },
+    props: { caseEntry },
+  }));
+}
+
+interface Props {
+  caseEntry: CollectionEntry<'cases'>;
+}
+
+const { caseEntry } = Astro.props;
+const { Content } = await caseEntry.render();
+const { title, summary, category, density, repo, proprietary, pubDate } = caseEntry.data;
+
+const formattedDate = pubDate.toLocaleDateString('pt-BR', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<Layout title={`${title} — Case Study | ${siteConfig.title}`}>
+  <Header title={siteConfig.title} />
+  <main class="pt-28 pb-16 px-4 sm:px-6 lg:px-8">
+    <article class="max-w-3xl mx-auto">
+      <a
+        href="/cases"
+        class="inline-flex items-center gap-2 text-sm font-semibold mb-8 transition-colors"
+        style="color: var(--text-secondary);"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+        </svg>
+        Todos os cases
+      </a>
+
+      <header class="mb-10">
+        <div class="flex flex-wrap items-center gap-2.5 mb-5">
+          <span class="case-category-chip">{category}</span>
+          {proprietary ? (
+            <span class="case-badge nda">Detalhes sob NDA</span>
+          ) : (
+            <span class="case-badge open">Referência pública</span>
+          )}
+          <time class="text-xs font-medium" style="color: var(--text-secondary);">{formattedDate}</time>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-6" style="color: var(--text-primary);">
+          {title}
+        </h1>
+
+        <div class="case-lead">
+          <p>{summary}</p>
+        </div>
+
+        {density.length > 0 && (
+          <div class="mt-6">
+            <p class="text-xs font-bold uppercase tracking-widest mb-3" style="color: var(--text-secondary);">
+              Densidade de engenharia
+            </p>
+            <ul class="flex flex-wrap gap-2">
+              {density.map((concept) => (
+                <li class="density-chip">{concept}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </header>
+
+      <div class="case-body prose max-w-none" style="color: var(--text-primary);">
+        <Content />
+      </div>
+
+      {repo && (
+        <footer class="mt-14 pt-8" style="border-top: 2px solid var(--border-color);">
+          <a
+            href={repo}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-transform hover:-translate-y-0.5"
+            style="background: var(--text-accent); color: var(--bg-card); border: 2px solid var(--border-color); box-shadow: var(--card-shadow);"
+          >
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+            </svg>
+            Ver implementação de referência no GitHub
+          </a>
+        </footer>
+      )}
+    </article>
+  </main>
+</Layout>
+
+<style>
+  .case-category-chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text-accent);
+    background: var(--bg-secondary);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.3rem 0.7rem;
+  }
+
+  .case-badge {
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-radius: 8px;
+    padding: 0.3rem 0.7rem;
+    border: 2px solid var(--border-color);
+  }
+
+  .case-badge.nda {
+    color: var(--bg-body);
+    background: var(--text-primary);
+  }
+
+  .case-badge.open {
+    color: var(--bg-card);
+    background: var(--text-accent);
+    border-color: var(--text-accent);
+  }
+
+  .case-lead {
+    padding: 1.25rem 1.5rem;
+    background: var(--bg-secondary);
+    border-left: 4px solid var(--text-accent);
+    border-radius: 0 12px 12px 0;
+    border-top: 2px solid var(--border-color);
+    border-right: 2px solid var(--border-color);
+    border-bottom: 2px solid var(--border-color);
+  }
+
+  .case-lead p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--text-primary);
+    margin: 0;
+  }
+
+  .density-chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    border: 1.5px solid var(--border-color);
+    border-radius: 999px;
+    padding: 0.25rem 0.7rem;
+    background: var(--bg-card);
+  }
+
+  .case-body {
+    font-size: 1.02rem;
+    line-height: 1.8;
+  }
+
+  .case-body h2 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    scroll-margin-top: 6rem;
+  }
+
+  .case-body h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .case-body p {
+    margin-bottom: 1.1rem;
+    color: var(--text-primary);
+  }
+
+  .case-body ul {
+    margin: 0 0 1.25rem 1.4rem;
+    list-style: disc;
+  }
+
+  .case-body li {
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+  }
+
+  .case-body li strong {
+    color: var(--text-primary);
+  }
+
+  .case-body hr {
+    border: none;
+    border-top: 2px dashed var(--border-color);
+    margin: 2rem 0;
+  }
+
+  .case-body a {
+    color: var(--text-accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

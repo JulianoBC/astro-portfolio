@@ -37,6 +37,125 @@
   --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.2);
 }
 
+/* Neobrutalism "papel" theme - soft paper brutalism (bordas de tinta, sombra dura sem blur) */
+.neobrutal {
+  --bg-header: rgba(244, 239, 230, 0.92);
+  --bg-body: #f4efe6;
+  --bg-secondary: #ece4d4;
+  --bg-card: #fffdf7;
+  --bg-input: #fffdf7;
+  --text-primary: #1a1712;
+  --text-secondary: #4a443a;
+  --text-hover: #000000;
+  --text-accent: #a84f28; /* rust-text: contraste AA 4.67:1 — NUNCA #d0683a em texto (3.11:1) */
+  --border-color: #1a1712;
+  --border-color-light: rgba(26, 23, 18, 0.18);
+  --bg-hover: rgba(26, 23, 18, 0.06);
+  --card-shadow: 4px 4px 0 #1a1712;
+  --radius: 12px;
+}
+
+/* Neobrutal skin: adapta superfícies Tailwind hardcoded ao tema papel.
+   Especificidade .neobrutal .classe vence .classe; bloco no fim do arquivo ganha empate de ordem. */
+.neobrutal .bg-white,
+.neobrutal .dark\:bg-slate-800,
+.neobrutal .dark\:bg-slate-900 {
+  background-color: var(--bg-card) !important;
+}
+
+.neobrutal .bg-slate-50,
+.neobrutal .bg-gray-50,
+.neobrutal .dark\:bg-slate-800\/50,
+.neobrutal .dark\:bg-slate-800\/60,
+.neobrutal .dark\:bg-slate-700 {
+  background-color: var(--bg-secondary) !important;
+}
+
+.neobrutal .text-slate-900,
+.neobrutal .dark\:text-white,
+.neobrutal .dark\:text-slate-100 {
+  color: var(--text-primary) !important;
+}
+
+.neobrutal .text-slate-700,
+.neobrutal .text-slate-800,
+.neobrutal .dark\:text-slate-200,
+.neobrutal .dark\:text-slate-300 {
+  color: var(--text-primary) !important;
+}
+
+.neobrutal .text-slate-600,
+.neobrutal .text-slate-500,
+.neobrutal .dark\:text-slate-400 {
+  color: var(--text-secondary) !important;
+}
+
+.neobrutal .border-slate-200,
+.neobrutal .border-slate-300,
+.neobrutal .dark\:border-slate-700,
+.neobrutal .dark\:border-slate-800 {
+  border-color: var(--border-color) !important;
+}
+
+/* Superfícies de card/artigo ganham borda de tinta + sombra dura */
+.neobrutal article,
+.neobrutal .case-card-inner,
+.neobrutal .project-card-inner {
+  border: 2px solid var(--border-color) !important;
+  box-shadow: var(--card-shadow) !important;
+  border-radius: var(--radius) !important;
+}
+
+/* Botões primários (bg-blue-600 e afins) viram accent com tinta */
+.neobrutal .bg-blue-600,
+.neobrutal .bg-blue-700 {
+  background-color: var(--text-accent) !important;
+  color: #fffdf7 !important;
+  border: 2px solid var(--border-color);
+  box-shadow: 3px 3px 0 var(--border-color);
+}
+
+.neobrutal .bg-blue-50,
+.neobrutal .dark\:bg-blue-950\/50,
+.neobrutal .dark\:bg-blue-950\/60 {
+  background-color: var(--bg-secondary) !important;
+}
+
+.neobrutal .text-blue-600,
+.neobrutal .text-blue-700,
+.neobrutal .dark\:text-blue-400,
+.neobrutal .dark\:text-blue-300 {
+  color: var(--text-accent) !important;
+}
+
+.neobrutal .border-blue-200,
+.neobrutal .border-blue-300,
+.neobrutal .dark\:border-blue-800 {
+  border-color: var(--border-color) !important;
+}
+
+/* Inputs e texto de formulário */
+.neobrutal input,
+.neobrutal textarea,
+.neobrutal select {
+  background-color: var(--bg-input) !important;
+  color: var(--text-primary) !important;
+  border: 2px solid var(--border-color) !important;
+  border-radius: var(--radius) !important;
+}
+
+.neobrutal input:focus,
+.neobrutal textarea:focus,
+.neobrutal select:focus {
+  outline: 3px solid var(--text-accent);
+  outline-offset: 1px;
+}
+
+/* Prosa do blog/cases */
+.neobrutal .prose {
+  color: var(--text-primary);
+}
+
 /* Smooth transitions when switching themes */
 html {
   transition: background-color 0.3s ease, color 0.3s ease;

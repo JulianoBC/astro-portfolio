@@ -1,58 +1,47 @@
 ---
+const THEMES = ['light', 'dark', 'neobrutal'] as const;
+type Theme = (typeof THEMES)[number];
 
+const THEME_META: Record<Theme, { label: string; next: string }> = {
+  light: { label: 'Claro', next: 'Escuro' },
+  dark: { label: 'Escuro', next: 'Neobrutal' },
+  neobrutal: { label: 'Neobrutal', next: 'Claro' },
+};
 ---
 
 <div x-data="themeToggle()" x-init="init()">
   <button
-    @click="toggle()"
+    @click="cycle()"
     class="theme-toggle"
-    :aria-label="isDark ? 'Ativar modo claro' : 'Ativar modo escuro'"
-    :title="isDark ? 'Ativar modo claro' : 'Ativar modo escuro'"
+    :aria-label="'Tema atual: ' + currentLabel + '. Ativar: ' + nextLabel"
+    :title="'Tema: ' + currentLabel + ' → ' + nextLabel"
   >
-    <svg
-      x-show="!isDark"
-      x-transition:enter="transition-opacity duration-200"
-      x-transition:enter-start="opacity-0"
-      x-transition:enter-end="opacity-100"
-      class="sun-icon"
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    >
-      <circle cx="12" cy="12" r="5"></circle>
-      <line x1="12" y1="1" x2="12" y2="3"></line>
-      <line x1="12" y1="21" x2="12" y2="23"></line>
-      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-      <line x1="1" y1="12" x2="3" y2="12"></line>
-      <line x1="21" y1="12" x2="23" y2="12"></line>
-      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-    </svg>
-    <svg
-      x-show="isDark"
-      x-transition:enter="transition-opacity duration-200"
-      x-transition:enter-start="opacity-0"
-      x-transition:enter-end="opacity-100"
-      class="moon-icon"
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    >
-      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-    </svg>
+    <span x-show="theme === 'light'" class="theme-icon" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"></circle>
+        <line x1="12" y1="1" x2="12" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="23"></line>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+        <line x1="1" y1="12" x2="3" y2="12"></line>
+        <line x1="21" y1="12" x2="23" y2="12"></line>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+      </svg>
+    </span>
+    <span x-show="theme === 'dark'" class="theme-icon" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+    </span>
+    <span x-show="theme === 'neobrutal'" class="theme-icon theme-icon-nb" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+        <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+        <path d="M2 2l7.586 7.586"></path>
+        <circle cx="11" cy="11" r="2"></circle>
+      </svg>
+    </span>
   </button>
 </div>
 
@@ -74,55 +63,50 @@
     background-color: var(--bg-hover);
   }
 
-  .sun-icon,
-  .moon-icon {
-    width: 20px;
-    height: 20px;
+  .theme-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 </style>
 
 <script>
-  // Alpine.js component for theme toggle
-  document.addEventListener("alpine:init", () => {
-    Alpine.data("themeToggle", () => ({
-      isDark: false,
+  const VALID_THEMES = ['light', 'dark', 'neobrutal'];
+  const THEME_LABELS = { light: 'Claro', dark: 'Escuro', neobrutal: 'Neobrutal' };
 
-      init() {
-        // Check for saved theme preference, otherwise use system preference
-        const savedTheme = localStorage.getItem("theme");
-        const systemPrefersDark = window.matchMedia(
-          "(prefers-color-scheme: dark)"
-        ).matches;
+  document.addEventListener('alpine:init', () => {
+    Alpine.data('themeToggle', () => ({
+      theme: 'light',
 
-        this.isDark = savedTheme ? savedTheme === "dark" : systemPrefersDark;
-        this.applyTheme();
-
-        // Listen for system theme changes
-        window
-          .matchMedia("(prefers-color-scheme: dark)")
-          .addEventListener("change", (e) => {
-            if (!localStorage.getItem("theme")) {
-              this.isDark = e.matches;
-              this.applyTheme();
-            }
-          });
+      get currentLabel() {
+        return THEME_LABELS[this.theme] || this.theme;
       },
 
-      toggle() {
-        this.isDark = !this.isDark;
+      get nextLabel() {
+        const idx = VALID_THEMES.indexOf(this.theme);
+        const next = VALID_THEMES[(idx + 1) % VALID_THEMES.length];
+        return THEME_LABELS[next] || next;
+      },
+
+      init() {
+        const saved = localStorage.getItem('theme');
+        this.theme = saved && VALID_THEMES.includes(saved)
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         this.applyTheme();
-        localStorage.setItem("theme", this.isDark ? "dark" : "light");
+      },
+
+      cycle() {
+        const idx = VALID_THEMES.indexOf(this.theme);
+        this.theme = VALID_THEMES[(idx + 1) % VALID_THEMES.length];
+        this.applyTheme();
+        localStorage.setItem('theme', this.theme);
       },
 
       applyTheme() {
-        const html = document.documentElement;
-        if (this.isDark) {
-          html.classList.remove("light");
-          html.classList.add("dark");
-        } else {
-          html.classList.remove("dark");
-          html.classList.add("light");
-        }
+        const root = document.documentElement;
+        root.classList.remove('light', 'dark', 'neobrutal');
+        root.classList.add(this.theme);
       },
     }));
   });

@@ -1,0 +1,183 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  caseEntry: CollectionEntry<'cases'>;
+}
+
+const { caseEntry } = Astro.props;
+const { title, summary, category, density, repo, proprietary } = caseEntry.data;
+const href = `/cases/${caseEntry.slug}`;
+---
+
+<a href={href} class="case-card">
+  <article class="case-card-inner">
+    <header class="case-card-header">
+      <div class="case-card-meta">
+        <span class="case-category">{category}</span>
+        {proprietary && <span class="case-badge-nda">NDA</span>}
+        {repo && !proprietary && <span class="case-badge-repo">open source</span>}
+      </div>
+      <h3 class="case-title">{title}</h3>
+    </header>
+
+    <p class="case-summary">{summary}</p>
+
+    {density.length > 0 && (
+      <ul class="case-density" aria-label="Conceitos de engenharia">
+        {density.slice(0, 4).map((concept) => (
+          <li class="density-chip">{concept}</li>
+        ))}
+        {density.length > 4 && (
+          <li class="density-chip density-more">+{density.length - 4}</li>
+        )}
+      </ul>
+    )}
+
+    <footer class="case-card-footer">
+      <span class="case-cta">Ler case study</span>
+      <svg class="case-arrow" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h14M12 5l7 7-7 7"/>
+      </svg>
+    </footer>
+  </article>
+</a>
+
+<style>
+  .case-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    height: 100%;
+  }
+
+  .case-card-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    height: 100%;
+    padding: 1.5rem;
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius, 12px);
+    box-shadow: var(--card-shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .case-card:hover .case-card-inner,
+  .case-card:focus-visible .case-card-inner {
+    transform: translate(-3px, -3px);
+    box-shadow: calc(var(--card-shadow-x, 4px) + 3px) calc(var(--card-shadow-y, 4px) + 3px) 0 var(--border-color);
+  }
+
+  .case-card-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .case-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .case-category {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-accent);
+    background: var(--bg-secondary);
+    border: 1.5px solid var(--border-color);
+    border-radius: 6px;
+    padding: 0.15rem 0.5rem;
+  }
+
+  .case-badge-nda,
+  .case-badge-repo {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-radius: 6px;
+    padding: 0.15rem 0.5rem;
+    border: 1.5px solid var(--border-color);
+  }
+
+  .case-badge-nda {
+    color: var(--bg-body);
+    background: var(--text-primary);
+  }
+
+  .case-badge-repo {
+    color: var(--bg-card);
+    background: var(--text-accent);
+    border-color: var(--text-accent);
+  }
+
+  .case-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--text-primary);
+    margin: 0;
+  }
+
+  .case-summary {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+    margin: 0;
+    flex: 1;
+  }
+
+  .case-density {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .density-chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--text-secondary);
+    border: 1.5px solid var(--border-color);
+    border-radius: 999px;
+    padding: 0.2rem 0.6rem;
+    background: var(--bg-secondary);
+  }
+
+  .density-more {
+    color: var(--text-accent);
+    border-style: dashed;
+  }
+
+  .case-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 0.25rem;
+  }
+
+  .case-cta {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-accent);
+  }
+
+  .case-arrow {
+    color: var(--text-accent);
+    transition: transform 0.2s ease;
+  }
+
+  .case-card:hover .case-arrow {
+    transform: translateX(4px);
+  }
+</style>

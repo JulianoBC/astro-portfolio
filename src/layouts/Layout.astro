@@ -24,23 +24,19 @@ const { title } = Astro.props;
     
     <!-- Script inline para prevenir flash de tema (FOUC) -->
     <script is:inline>
+      const VALID_THEMES = ['light', 'dark', 'neobrutal'];
       const theme = (() => {
-        if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
-          return localStorage.getItem('theme');
-        }
+        const saved = typeof localStorage !== 'undefined' && localStorage.getItem('theme');
+        if (saved && VALID_THEMES.includes(saved)) return saved;
         if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
           return 'dark';
         }
         return 'light';
       })();
-    
-      if (theme === 'light') {
-        document.documentElement.classList.remove('dark');
-        document.documentElement.classList.add('light');
-      } else {
-        document.documentElement.classList.remove('light');
-        document.documentElement.classList.add('dark');
-      }
+
+      const root = document.documentElement;
+      root.classList.remove('light', 'dark', 'neobrutal');
+      root.classList.add(theme);
       window.localStorage.setItem('theme', theme);
     </script>
 	</head>

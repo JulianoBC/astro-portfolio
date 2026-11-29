@@ -1,0 +1,36 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/header/Header.astro';
+import CaseCard from '../../components/cases/CaseCard.astro';
+import { getCollection } from 'astro:content';
+import { siteConfig } from '../../config/site';
+
+const cases = (await getCollection('cases')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<Layout title={`Cases — ${siteConfig.title}`}>
+  <Header title={siteConfig.title} />
+  <main class="pt-28 pb-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      <header class="mb-12 text-center">
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest mb-3" style="color: var(--text-accent);">
+          cases / estudos de produção
+        </p>
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight mb-4" style="color: var(--text-primary);">
+          Case Studies
+        </h1>
+        <p class="text-lg max-w-2xl mx-auto" style="color: var(--text-secondary);">
+          Sistemas reais em produção, documentados em nível de decisão — o que foi construído,
+          por que, e quais trade-offs foram assumidos. Detalhes de implementação proprietários
+          são intencionalmente omitidos.
+        </p>
+      </header>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {cases.map((caseEntry) => <CaseCard caseEntry={caseEntry} />)}
+      </div>
+    </div>
+  </main>
+</Layout>
