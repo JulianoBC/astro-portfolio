@@ -6,6 +6,7 @@ interface Props {
 
 import { siteConfig } from '../config/site';
 import Footer from '../components/footer/Footer.astro';
+import { ViewTransitions } from 'astro:transitions';
 
 const { title, lang = 'en' } = Astro.props;
 ---
@@ -31,6 +32,7 @@ const { title, lang = 'en' } = Astro.props;
       root.classList.remove('light', 'dark', 'neobrutal');
       root.classList.add('light', 'neobrutal');
     </script>
+	    <ViewTransitions />
 	</head>
 	<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen flex flex-col transition-colors duration-300">
 		<slot />
