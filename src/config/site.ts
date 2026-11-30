@@ -19,7 +19,7 @@ interface SiteConfig {
   description: string;
   url: string;
   contactEmail: string;
-  profileImage: "/perfilfacebook.jpg",
+  profileImage: "/perfilfacebook-opt.jpg",
   ogImage: string;
   socialLinks: SocialLinks;
   navigationLinks: NavigationLink[];
@@ -31,7 +31,7 @@ export const siteConfig: SiteConfig = {
   url: "https://julianobc.vercel.app",
   contactEmail: "",
   description: "Desenvolvedor FullStack focado em construir sistemas escaláveis, resilientes e de alta performance. Uno evolução técnica contínua e pragmatismo para transformar desafios complexos em soluções eficientes.",
-  profileImage: "/perfilfacebook.jpg",
+  profileImage: "/perfilfacebook-opt.jpg",
   ogImage: "/og.png",
   socialLinks: {
     github: "https://github.com/JulianoBC",
