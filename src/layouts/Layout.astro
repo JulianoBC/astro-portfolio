@@ -25,6 +25,8 @@ const ogImageUrl = `${siteConfig.url}${ogImage || siteConfig.ogImage}`;
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
+		<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
 		<link rel="canonical" href={pageUrl} />
 		{seo.is404 && <meta name="robots" content="noindex" />}
 		{seo.alternates.map((alt) => (
