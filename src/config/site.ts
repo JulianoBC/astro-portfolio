@@ -17,7 +17,10 @@ interface SupportedLanguage {
 interface SiteConfig {
   title: string;
   description: string;
+  url: string;
+  contactEmail: string;
   profileImage: "/perfilfacebook.jpg",
+  ogImage: string;
   socialLinks: SocialLinks;
   navigationLinks: NavigationLink[];
   supportedLanguages: SupportedLanguage[];
@@ -25,8 +28,11 @@ interface SiteConfig {
 
 export const siteConfig: SiteConfig = {
   title: "Juliano BC",
+  url: "https://julianobc.vercel.app",
+  contactEmail: "",
   description: "Desenvolvedor FullStack focado em construir sistemas escaláveis, resilientes e de alta performance. Uno evolução técnica contínua e pragmatismo para transformar desafios complexos em soluções eficientes.",
   profileImage: "/perfilfacebook.jpg",
+  ogImage: "/og.png",
   socialLinks: {
     github: "https://github.com/JulianoBC",
     linkedin: "https://www.linkedin.com/in/juliano-beig-capretz/",

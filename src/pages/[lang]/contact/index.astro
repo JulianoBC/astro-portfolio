@@ -5,6 +5,7 @@ export function getStaticPaths() {
 const { lang } = Astro.params as { lang: 'en' | 'pt-BR' };
 import Layout from "../../../layouts/Layout.astro";
 import Header from "../../../components/header/Header.astro";
+import { siteConfig } from "../../../config/site";
 
 const pageTitle = "Contact Me";
 ---
@@ -181,11 +182,9 @@ const pageTitle = "Contact Me";
       <form
         name="contact"
         method="POST"
-        data-netlify="true"
         id="contact-form"
         novalidate
       >
-        <input type="hidden" name="form-name" value="contact" />
         <div class="form-group">
           <label for="name" data-translate-key="contact.form.name"
             >Seu Nome</label
@@ -228,6 +227,9 @@ const pageTitle = "Contact Me";
           />
           <div class="error-message" id="subject-error" aria-live="polite">
           </div>
+          <script is:inline define:vars={{ contactEmail: siteConfig.contactEmail }}>
+            window.__contactEmail = contactEmail;
+          </script>
           <script>
             // Client-side validation for contact form
             const form = document.getElementById("contact-form");
@@ -306,12 +308,46 @@ const pageTitle = "Contact Me";
                   e.preventDefault();
                   return false;
                 }
-                // Show success message (simulate for demo)
-                if (successMsg) {
-                  successMsg.style.display = "block";
+                // Vercel nao tem Netlify Forms — envia via formsubmit.co
+                // (gratis, sem backend) quando CONTACT_EMAIL estiver configurado.
+                if (window.__contactEmail && !window.__contactEmail.startsWith("__")) {
+                  e.preventDefault();
+                  const payload = {
+                    name: form.name.value.trim(),
+                    email: form.email.value.trim(),
+                    _subject: `[Portfolio] ${form.subject.value.trim()}`,
+                    message: form.message.value.trim(),
+                  };
+                  try {
+                    const res = await fetch(`https://formsubmit.co/ajax/${contactEmail}`, {
+                      method: "POST",
+                      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                      body: JSON.stringify(payload),
+                    });
+                    if (res.ok && successMsg) {
+                      successMsg.style.display = "block";
+                      form.reset();
+                    } else if (successMsg) {
+                      successMsg.textContent = t("contact.form.error.generic") || "Erro ao enviar. Tente pelo email.";
+                      successMsg.style.color = "crimson";
+                      successMsg.style.display = "block";
+                    }
+                  } catch {
+                    if (successMsg) {
+                      successMsg.textContent = t("contact.form.error.generic") || "Erro ao enviar. Tente pelo email.";
+                      successMsg.style.color = "crimson";
+                      successMsg.style.display = "block";
+                    }
+                  }
+                  return false;
                 }
-                // Optionally clear form fields
-                // form.reset();
+                // Sem email configurado: fallback mailto
+                e.preventDefault();
+                const mailSubject = encodeURIComponent(`[Portfolio] ${form.subject.value.trim()}`);
+                const mailBody = encodeURIComponent(
+                  `Nome: ${form.name.value}\nEmail: ${form.email.value}\n\n${form.message.value}`
+                );
+                window.location.href = `mailto:?subject=${mailSubject}&body=${mailBody}`;
               });
             }
           </script>

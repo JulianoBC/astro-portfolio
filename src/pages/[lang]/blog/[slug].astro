@@ -24,6 +24,8 @@ interface Props {
 const { post } = Astro.props;
 let { Content } = await post.render();
 let bodyText = post.body || '';
+let seoTitle = post.data.title;
+let seoDescription = post.data.description;
 
 // Locale EN: se existir versao traduzida do corpo em blog-en, usa ela
 if (lang === 'en') {
@@ -32,6 +34,11 @@ if (lang === 'en') {
   if (enPost) {
     ({ Content } = await enPost.render());
     bodyText = enPost.body || '';
+    seoTitle = enPost.data.title;
+    seoDescription = enPost.data.description;
+  } else {
+    seoTitle = post.data.titleEn || post.data.title;
+    seoDescription = post.data.descriptionEn || post.data.description;
   }
 }
 
@@ -39,14 +46,36 @@ if (lang === 'en') {
 const wordCount = bodyText.trim().split(/\s+/).filter(Boolean).length;
 const readingTime = Math.max(1, Math.ceil(wordCount / 200));
 
-const formattedDate = post.data.pubDate.toLocaleDateString('pt-BR', {
+const formattedDate = post.data.pubDate.toLocaleDateString(lang === 'en' ? 'en-US' : 'pt-BR', {
   year: 'numeric',
   month: 'long',
   day: 'numeric',
 });
+
+const postUrl = `${siteConfig.url}/${lang === 'en' ? 'en' : 'pt-BR'}/blog/${post.slug}`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: seoTitle,
+  description: seoDescription,
+  datePublished: post.data.pubDate.toISOString(),
+  inLanguage: lang === 'en' ? 'en' : 'pt-BR',
+  url: postUrl,
+  author: {
+    '@type': 'Person',
+    name: siteConfig.title,
+    url: siteConfig.url,
+  },
+  publisher: {
+    '@type': 'Person',
+    name: siteConfig.title,
+  },
+  keywords: (post.data.tags || []).join(', '),
+};
 ---
 
-<LayoutBlog lang={lang} title={`${post.data.title} - ${siteConfig.title}`}>
+<LayoutBlog lang={lang} title={`${seoTitle} - ${siteConfig.title}`}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <!-- Barra de Progresso de Leitura Fixa no Topo -->
   <div 
     id="reading-progress" 

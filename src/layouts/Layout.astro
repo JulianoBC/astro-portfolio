@@ -7,8 +7,11 @@ interface Props {
 import { siteConfig } from '../config/site';
 import Footer from '../components/footer/Footer.astro';
 import { ViewTransitions } from 'astro:transitions';
+import { seoLinks } from '../utils/seo';
 
 const { title, lang = 'en' } = Astro.props;
+const seo = seoLinks(Astro.url.pathname, lang);
+const pageUrl = seo.canonical;
 ---
 
 <!doctype html>
@@ -19,6 +22,21 @@ const { title, lang = 'en' } = Astro.props;
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
+		<link rel="canonical" href={pageUrl} />
+		{seo.is404 && <meta name="robots" content="noindex" />}
+		{seo.alternates.map((alt) => (
+			<link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+		))}
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={siteConfig.description} />
+		<meta property="og:url" content={pageUrl} />
+		<meta property="og:site_name" content={siteConfig.title} />
+		<meta property="og:locale" content={seo.ogLocale} />
+		<meta property="og:image" content={`${siteConfig.url}${siteConfig.ogImage}`} />
+		<meta name="twitter:card" content="summary" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={siteConfig.description} />
 		<title>{title}</title>
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
