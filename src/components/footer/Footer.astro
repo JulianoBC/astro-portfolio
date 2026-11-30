@@ -2,7 +2,7 @@
 import { siteConfig } from '../../config/site';
 const currentYear = new Date().getFullYear();
 const _seg = Astro.url.pathname.split('/')[1];
-const lp = (p: string) => `/${_seg === 'pt-br' ? 'pt-br' : 'en'}${p === '/' ? '' : p}`;
+const lp = (p: string) => `/${_seg.toLowerCase() === 'pt-br' ? 'pt-BR' : 'en'}${p === '/' ? '' : p}`;
 ---
 
 <footer class="site-footer border-t border-gray-200 dark:border-gray-800 bg-white/70 dark:bg-gray-900/80 backdrop-blur-md transition-colors duration-300 mt-auto">

@@ -6,11 +6,11 @@ interface Props {
 const { lang } = Astro.props;
 const other = lang === 'en' ? 'pt-BR' : 'en';
 const label = lang === 'en' ? 'PT' : 'EN';
-const target = other === 'en' ? '/en' : '/pt-br';
+const target = other === 'en' ? '/en' : '/pt-BR';
 // Preserva o path atual trocando o segmento de locale
 const segments = Astro.url.pathname.split('/').filter(Boolean);
-const rest = segments[0] === 'en' || segments[0] === 'pt-br' ? segments.slice(1) : segments;
-const href = `/${other === 'en' ? 'en' : 'pt-br'}${rest.length ? '/' + rest.join('/') : ''}`;
+const rest = segments[0] === 'en' || segments[0].toLowerCase() === 'pt-br' ? segments.slice(1) : segments;
+const href = `/${other === 'en' ? 'en' : 'pt-BR'}${rest.length ? '/' + rest.join('/') : ''}`;
 ---
 
 <a href={href} class="language-toggle" aria-label={`Switch to ${other === 'en' ? 'English' : 'Português'}`} title={`Switch to ${other === 'en' ? 'English' : 'Português'}`}>

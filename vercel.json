@@ -7,6 +7,8 @@
     { "source": "/cases", "destination": "/en/cases/", "permanent": false },
     { "source": "/cases/:path*", "destination": "/en/cases/:path*", "permanent": false },
     { "source": "/contact", "destination": "/en/contact/", "permanent": false },
-    { "source": "/about", "destination": "/en/#about", "permanent": false }
+    { "source": "/about", "destination": "/en/#about", "permanent": false },
+    { "source": "/pt-br", "destination": "/pt-BR/", "permanent": false },
+    { "source": "/pt-br/:path*", "destination": "/pt-BR/:path*", "permanent": false }
   ]
 }

@@ -18,7 +18,7 @@ export function otherLocale(lang: Lang): Lang {
   return lang === 'en' ? 'pt-BR' : 'en';
 }
 
-/** Converte path interno (/blog/x) para path localizado (/pt-br/blog/x) */
+/** Converte path interno (/blog/x) para path localizado (/pt-BR/blog/x) */
 export function lp(lang: Lang, path: string): string {
   const clean = path.startsWith('/') ? path : `/${path}`;
   if (lang === DEFAULT_LOCALE) return `/en${clean === '/' ? '' : clean}` || '/en';

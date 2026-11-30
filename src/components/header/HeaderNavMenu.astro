@@ -3,7 +3,7 @@ import { siteConfig } from "../../config/site";
 
 interface Props { lang?: 'en' | 'pt-BR' }
 const { lang = 'en' } = Astro.props;
-const prefix = lang === 'en' ? '/en' : '/pt-br';
+const prefix = lang === 'en' ? '/en' : '/pt-BR';
 ---
 <nav class="nav-menu" x-data="{ open: false }">
   <button

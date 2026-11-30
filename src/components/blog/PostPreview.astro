@@ -9,7 +9,7 @@ interface Props {
 }
 
 const _seg = Astro.url.pathname.split('/')[1];
-const lp = (p: string) => `/${_seg === 'pt-br' ? 'pt-br' : 'en'}${p}`;
+const lp = (p: string) => `/${_seg.toLowerCase() === 'pt-br' ? 'pt-BR' : 'en'}${p}`;
 const { title, description, pubDate, tags, slug, readingTime } = Astro.props;
 ---
 
