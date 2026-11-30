@@ -6,7 +6,7 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
-    "postbuild": "pagefind --site dist --glob \"**/*.html\"",
+    "postbuild": "pagefind --site dist --glob \"**/*.html\" && node -e \"require('fs').cpSync('dist/pagefind','.vercel/output/static/pagefind',{recursive:true})\"",
     "preview": "astro preview",
     "astro": "astro",
     "test": "vitest run",
