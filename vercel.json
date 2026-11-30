@@ -7,8 +7,20 @@
     { "source": "/cases", "destination": "/en/cases/", "permanent": false },
     { "source": "/cases/:path*", "destination": "/en/cases/:path*", "permanent": false },
     { "source": "/contact", "destination": "/en/contact/", "permanent": false },
+    { "source": "/search", "destination": "/en/search", "permanent": false },
     { "source": "/about", "destination": "/en/#about", "permanent": false },
     { "source": "/pt-br", "destination": "/pt-BR/", "permanent": false },
     { "source": "/pt-br/:path*", "destination": "/pt-BR/:path*", "permanent": false }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
+    }
   ]
 }
