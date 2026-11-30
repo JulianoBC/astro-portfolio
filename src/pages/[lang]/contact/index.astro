@@ -245,22 +245,21 @@ const pageTitle = "Contact Me";
                   const err = document.getElementById(id + "-error");
                   if (err) err.textContent = "";
                 });
-                // Get current translations
+                // Get current translations (i18n-client ja carregou em window.__i18n)
                 const currentLang =
                   document.documentElement.getAttribute("lang") || "en";
-                let translations = {};
+                let translations = window.__i18n || {};
 
-                // Load translations synchronously for validation
-                try {
-                  const response = await fetch(`/locales/${currentLang}.json`);
-                  if (response.ok) {
-                    translations = await response.json();
+                if (Object.keys(translations).length === 0) {
+                  try {
+                    const response = await fetch(`/locales/${currentLang}.json`);
+                    if (response.ok) translations = await response.json();
+                  } catch (error) {
+                    console.error(
+                      "Error loading translations for validation:",
+                      error
+                    );
                   }
-                } catch (error) {
-                  console.error(
-                    "Error loading translations for validation:",
-                    error
-                  );
                 }
 
                 // Helper function to get translated text
@@ -348,97 +347,6 @@ const pageTitle = "Contact Me";
     </section>
   </main>
 </Layout>
-
-<script>
-  // Simple and robust translation system for contact page
-  let currentTranslations = {};
-
-  // Load and apply translations
-  async function loadAndApplyTranslations(lang) {
-    console.log(`Loading translations for: ${lang}`);
-
-    try {
-      const response = await fetch(`/locales/${lang}.json`);
-      if (response.ok) {
-        currentTranslations = await response.json();
-        console.log(
-          `Loaded ${Object.keys(currentTranslations).length} translation keys`
-        );
-
-        // Apply translations immediately
-        applyTranslations();
-
-        // Update page title
-        updatePageTitle(lang);
-
-        return true;
-      }
-    } catch (error) {
-      console.error("Error loading translations:", error);
-    }
-    return false;
-  }
-
-  // Apply translations to all elements with data-translate-key
-  function applyTranslations() {
-    let count = 0;
-    document.querySelectorAll("[data-translate-key]").forEach((element) => {
-      const key = element.getAttribute("data-translate-key");
-      if (key && currentTranslations[key]) {
-        element.textContent = currentTranslations[key];
-        count++;
-      }
-    });
-    console.log(`Applied ${count} translations`);
-  }
-
-  // Update page title
-  function updatePageTitle(lang) {
-    const titles = {
-      "pt-BR": "Entre em Contato - Juliano BC",
-      en: "Contact Me - Juliano BC",
-    };
-    document.title = titles[lang] || titles["pt-BR"];
-  }
-
-  // Initialize translations when page loads
-  document.addEventListener("DOMContentLoaded", async function () {
-    // Get saved language or default to pt-BR
-    const savedLang = localStorage.getItem("language") || "pt-BR";
-
-    // Set the lang attribute
-    document.documentElement.setAttribute("lang", savedLang);
-
-    // Load and apply translations
-    await loadAndApplyTranslations(savedLang);
-
-    // Listen for language changes from the toggle button
-    document.addEventListener("click", async function (e) {
-      // Check if click was on language toggle
-      const langOption = e.target.closest("[data-lang]");
-      if (langOption) {
-        const newLang = langOption.getAttribute("data-lang");
-        console.log(`Language changed to: ${newLang}`);
-
-        // Update localStorage and DOM
-        localStorage.setItem("language", newLang);
-        document.documentElement.setAttribute("lang", newLang);
-
-        // Load new translations
-        await loadAndApplyTranslations(newLang);
-      }
-    });
-
-    // Also listen for storage changes (if language is changed in another tab)
-    window.addEventListener("storage", async function (e) {
-      if (e.key === "language" && e.newValue) {
-        console.log(`Language changed via storage: ${e.newValue}`);
-        document.documentElement.setAttribute("lang", e.newValue);
-        await loadAndApplyTranslations(e.newValue);
-      }
-    });
-  });
-</script>
 
 <style>
   main {
