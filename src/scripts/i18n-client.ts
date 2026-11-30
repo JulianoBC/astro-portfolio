@@ -41,6 +41,24 @@ async function applyI18n() {
   });
 }
 
+// Preserva scroll ao trocar de idioma: salva posicao no clique do
+// toggle de locale e restaura apos o load da pagina destino.
+document.addEventListener('click', (e) => {
+  const toggle = (e.target as HTMLElement).closest?.('.language-toggle');
+  if (toggle) sessionStorage.setItem('i18n-scroll', String(window.scrollY));
+});
+
+const savedScroll = sessionStorage.getItem('i18n-scroll');
+if (savedScroll !== null) {
+  sessionStorage.removeItem('i18n-scroll');
+  const y = parseInt(savedScroll, 10);
+  const restore = () => window.scrollTo(0, y);
+  if (document.readyState === 'complete') restore();
+  else window.addEventListener('load', restore);
+  // fallback caso 'load' ja tenha disparado ou demore
+  setTimeout(restore, 300);
+}
+
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', applyI18n);
 } else {
