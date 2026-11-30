@@ -1,0 +1,69 @@
+---
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'pt-BR' } }];
+}
+const { lang } = Astro.params as { lang: 'en' | 'pt-BR' };
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/header/Header.astro';
+import { siteConfig } from '../../config/site';
+
+const isEn = lang === 'en';
+const lp = (p: string) => `/${isEn ? 'en' : 'pt-BR'}${p}`;
+const title = isEn ? `Search — ${siteConfig.title}` : `Busca — ${siteConfig.title}`;
+---
+
+<Layout lang={lang} title={title}>
+  <Header />
+  <main class="pt-28 pb-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mx-auto">
+      <header class="mb-8 text-center">
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3" style="color: var(--text-primary);">
+          <span data-translate-key="search.title">Busca</span>
+        </h1>
+        <p class="text-base" style="color: var(--text-secondary);" data-translate-key="search.subtitle">
+          Busca full-text em todo o site — artigos, cases e páginas.
+        </p>
+      </header>
+
+      <div id="search" data-pagefind-ui></div>
+      <noscript>
+        <p style="text-align:center; color: var(--text-secondary);">A busca requer JavaScript.</p>
+      </noscript>
+    </div>
+  </main>
+</Layout>
+
+<script is:inline>
+  function initPagefind() {
+    const el = document.getElementById('search');
+    if (!el || el.dataset.pagefindBound === '1') return;
+    el.dataset.pagefindBound = '1';
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = '/pagefind/pagefind-ui.css';
+    document.head.appendChild(css);
+    const s = document.createElement('script');
+    s.src = '/pagefind/pagefind-ui.js';
+    s.onload = () => {
+      if (window.PagefindUI) {
+        new window.PagefindUI({
+          element: '#search',
+          bundlePath: '/pagefind/',
+          showSubResults: true,
+          showImages: false,
+          processResult: (result) => {
+            // Normaliza URLs: index pode ter capturado paths sem locale
+            if (result.url && !result.url.includes('/en/') && !result.url.includes('/pt-BR/')) {
+              result.url = result.url.replace('julianobc.vercel.app', 'julianobc.vercel.app/' + (document.documentElement.lang === 'pt-BR' ? 'pt-BR' : 'en'));
+            }
+            return result;
+          },
+        });
+      }
+    };
+    document.head.appendChild(s);
+  }
+  document.addEventListener('DOMContentLoaded', initPagefind);
+  document.addEventListener('astro:page-load', initPagefind);
+</script>
+

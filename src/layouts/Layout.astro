@@ -2,6 +2,7 @@
 interface Props {
   title: string;
   lang?: 'en' | 'pt-BR';
+  ogImage?: string;
 }
 
 import { siteConfig } from '../config/site';
@@ -10,9 +11,10 @@ import { ViewTransitions } from 'astro:transitions';
 import { seoLinks } from '../utils/seo';
 import Analytics from '@vercel/analytics/astro';
 
-const { title, lang = 'en' } = Astro.props;
+const { title, lang = 'en', ogImage } = Astro.props;
 const seo = seoLinks(Astro.url.pathname, lang);
 const pageUrl = seo.canonical;
+const ogImageUrl = `${siteConfig.url}${ogImage || siteConfig.ogImage}`;
 ---
 
 <!doctype html>
@@ -34,7 +36,7 @@ const pageUrl = seo.canonical;
 		<meta property="og:url" content={pageUrl} />
 		<meta property="og:site_name" content={siteConfig.title} />
 		<meta property="og:locale" content={seo.ogLocale} />
-		<meta property="og:image" content={`${siteConfig.url}${siteConfig.ogImage}`} />
+		<meta property="og:image" content={ogImageUrl} />
 		<link rel="alternate" type="application/rss+xml" title={`${siteConfig.title} Blog`} href={`${siteConfig.url}/${lang}/rss.xml`} />
 		<meta name="twitter:card" content="summary" />
 		<meta name="twitter:title" content={title} />

@@ -87,7 +87,11 @@ const jsonLd = {
 };
 ---
 
-<LayoutBlog lang={lang} title={`${seoTitle} - ${siteConfig.title}`}>
+<LayoutBlog
+  lang={lang}
+  title={`${seoTitle} - ${siteConfig.title}`}
+  ogImage={`/og/${lang}/blog/${post.slug}.png`}
+>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <!-- Barra de Progresso de Leitura Fixa no Topo -->
   <div 

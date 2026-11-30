@@ -106,5 +106,8 @@
   "cases.cat.licensing": "Licenciamento",
   "cases.cat.offline-first": "Offline-First",
   "cases.cat.payments": "Pagamentos",
-  "cases.cat.data-pipeline": "Pipeline de Dados"
+  "cases.cat.data-pipeline": "Pipeline de Dados",
+  "search.title": "Busca",
+  "search.subtitle": "Busca full-text em todo o site — artigos, cases e páginas.",
+  "footer.nav.search": "Buscar"
 }

@@ -39,7 +39,11 @@ const formattedDate = pubDate.toLocaleDateString(_seg === 'pt-BR' ? 'pt-BR' : 'e
 });
 ---
 
-<Layout lang={lang} title={`${title} — Case Study | ${siteConfig.title}`}>
+<Layout
+  lang={lang}
+  title={`${title} — Case Study | ${siteConfig.title}`}
+  ogImage={`/og/${lang}/cases/${caseEntry.slug}.png`}
+>
   <Header title={siteConfig.title} lang={lang} />
   <main class="pt-28 pb-16 px-4 sm:px-6 lg:px-8">
     <article class="max-w-3xl mx-auto">
