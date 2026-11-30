@@ -1,14 +1,13 @@
 ---
 ---
 
-<div x-data="themeToggle()" x-init="init()" class="theme-toggles">
+<div class="theme-toggles">
   <button
-    @click="toggleBase()"
     class="theme-toggle"
-    :aria-label="theme === 'dark' ? 'Mudar para tema claro' : 'Mudar para tema escuro'"
-    :title="theme === 'dark' ? 'Tema escuro → claro' : 'Tema claro → escuro'"
+    id="theme-toggle-base"
+    aria-label="Alternar tema claro/escuro"
   >
-    <span x-show="theme === 'light'" class="theme-icon" aria-hidden="true">
+    <span class="theme-icon theme-icon-light" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="5"></circle>
         <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -21,7 +20,7 @@
         <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
       </svg>
     </span>
-    <span x-show="theme === 'dark'" class="theme-icon" aria-hidden="true">
+    <span class="theme-icon theme-icon-dark" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
       </svg>
@@ -29,12 +28,10 @@
   </button>
 
   <button
-    @click="toggleNeobrutal()"
     class="theme-toggle theme-toggle-nb"
-    :class="{ 'is-active': neobrutal }"
-    :aria-pressed="neobrutal"
-    :aria-label="neobrutal ? 'Desativar tema neobrutalismo' : 'Ativar tema neobrutalismo'"
-    :title="neobrutal ? 'Neobrutalismo: ativo' : 'Neobrutalismo: inativo'"
+    id="theme-toggle-nb"
+    aria-pressed="true"
+    aria-label="Ativar/desativar tema neobrutalismo"
   >
     <span class="theme-icon" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -80,6 +77,11 @@
     align-items: center;
     justify-content: center;
   }
+
+  .theme-icon-light { display: none; }
+  .theme-icon-dark { display: flex; }
+  html.light .theme-icon-light { display: flex; }
+  html.light .theme-icon-dark { display: none; }
 </style>
 
 <script>
@@ -87,79 +89,86 @@
   const ATTRACT_INTERVAL_MS = 5000;
   const ATTRACT_SWAPS = 4;
 
-  document.addEventListener('alpine:init', () => {
-    Alpine.data('themeToggle', () => ({
-      theme: 'light',
-      neobrutal: true,
-      attractTimer: null,
-      savedTheme: 'light',
-      savedNeobrutal: false,
+  function initThemeToggles() {
+    const root = document.documentElement;
+    const baseBtn = document.getElementById('theme-toggle-base');
+    const nbBtn = document.getElementById('theme-toggle-nb');
+    if (!baseBtn || !nbBtn) return;
+    if (baseBtn.dataset.bound === '1') return;
+    baseBtn.dataset.bound = '1';
 
-      init() {
-        // Preferencia salva lida ANTES do modo atracao comecar
-        const saved = localStorage.getItem('theme');
-        this.savedTheme = VALID_THEMES.includes(saved)
-          ? saved
-          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        this.savedNeobrutal = localStorage.getItem('neobrutal') === 'true';
+    // Limpa timer de uma instancia anterior (navegacao SPA re-executa o init)
+    if (window.__themeAttractTimer) {
+      clearInterval(window.__themeAttractTimer);
+      window.__themeAttractTimer = null;
+    }
 
-        // Estado inicial = modo atracao (ja aplicado pelo anti-FOUC)
-        this.theme = 'light';
-        this.neobrutal = true;
-        this.applyTheme();
+    // Preferencia salva lida antes do modo atracao
+    const savedTheme = VALID_THEMES.includes(localStorage.getItem('theme'))
+      ? localStorage.getItem('theme')
+      : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const savedNeobrutal = localStorage.getItem('neobrutal') === 'true';
 
-        // Alterna claro/escuro 4x e depois assenta na preferencia do usuario
-        let swaps = 0;
-        this.attractTimer = setInterval(() => {
-          this.theme = this.theme === 'dark' ? 'light' : 'dark';
-          this.applyTheme();
-          swaps += 1;
-          if (swaps >= ATTRACT_SWAPS) this.finishAttract();
-        }, ATTRACT_INTERVAL_MS);
-      },
+    let theme = 'light';
+    let neobrutal = true;
+    let attractTimer = null;
+    let swaps = 0;
 
-      finishAttract() {
-        if (this.attractTimer) {
-          clearInterval(this.attractTimer);
-          this.attractTimer = null;
-        }
-        this.theme = this.savedTheme;
-        this.neobrutal = this.savedNeobrutal;
-        this.applyTheme();
-      },
+    function apply() {
+      root.classList.remove('light', 'dark', 'neobrutal');
+      root.classList.add(theme);
+      if (neobrutal) root.classList.add('neobrutal');
+      baseBtn.setAttribute('aria-label', theme === 'dark' ? 'Mudar para tema claro' : 'Mudar para tema escuro');
+      nbBtn.classList.toggle('is-active', neobrutal);
+      nbBtn.setAttribute('aria-pressed', String(neobrutal));
+    }
 
-      stopAttract() {
-        if (this.attractTimer) {
-          clearInterval(this.attractTimer);
-          this.attractTimer = null;
-        }
-      },
+    function persist() {
+      localStorage.setItem('theme', theme);
+      localStorage.setItem('neobrutal', String(neobrutal));
+    }
 
-      persist() {
-        localStorage.setItem('theme', this.theme);
-        localStorage.setItem('neobrutal', String(this.neobrutal));
-      },
+    function stopAttract() {
+      if (attractTimer) { clearInterval(attractTimer); attractTimer = null; }
+    }
 
-      toggleBase() {
-        this.stopAttract();
-        this.theme = this.theme === 'dark' ? 'light' : 'dark';
-        this.applyTheme();
-        this.persist();
-      },
+    function finishAttract() {
+      stopAttract();
+      theme = savedTheme;
+      neobrutal = savedNeobrutal;
+      apply();
+    }
 
-      toggleNeobrutal() {
-        this.stopAttract();
-        this.neobrutal = !this.neobrutal;
-        this.applyTheme();
-        this.persist();
-      },
+    // Estado inicial = modo atracao (anti-FOUC ja aplicou light+neobrutal)
+    apply();
+    window.__themeAttractTimer = setInterval(() => {
+      theme = theme === 'dark' ? 'light' : 'dark';
+      apply();
+      swaps += 1;
+      if (swaps >= ATTRACT_SWAPS) finishAttract();
+    }, ATTRACT_INTERVAL_MS);
+    attractTimer = window.__themeAttractTimer;
 
-      applyTheme() {
-        const root = document.documentElement;
-        root.classList.remove('light', 'dark', 'neobrutal');
-        root.classList.add(this.theme);
-        if (this.neobrutal) root.classList.add('neobrutal');
-      },
-    }));
-  });
+    baseBtn.addEventListener('click', () => {
+      stopAttract();
+      theme = theme === 'dark' ? 'light' : 'dark';
+      apply();
+      persist();
+    });
+
+    nbBtn.addEventListener('click', () => {
+      stopAttract();
+      neobrutal = !neobrutal;
+      apply();
+      persist();
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initThemeToggles);
+  } else {
+    initThemeToggles();
+  }
+  // ViewTransitions: re-inicializa apos navegacao SPA
+  document.addEventListener('astro:page-load', initThemeToggles);
 </script>

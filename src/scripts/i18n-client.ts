@@ -59,8 +59,17 @@ if (savedScroll !== null) {
   setTimeout(restore, 300);
 }
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', applyI18n);
-} else {
+function runI18n() {
   applyI18n();
+  // ViewTransitions: re-inicializa componentes Alpine no DOM trocado
+  const alpine = (window as unknown as { Alpine?: { initTree?: (el: Element) => void } }).Alpine;
+  alpine?.initTree?.(document.body);
 }
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', runI18n);
+} else {
+  runI18n();
+}
+// ViewTransitions: reaplica i18n + Alpine apos navegacao SPA
+document.addEventListener('astro:page-load', runI18n);
