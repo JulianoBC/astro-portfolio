@@ -8,6 +8,7 @@ import { siteConfig } from '../config/site';
 import Footer from '../components/footer/Footer.astro';
 import { ViewTransitions } from 'astro:transitions';
 import { seoLinks } from '../utils/seo';
+import Analytics from '@vercel/analytics/astro';
 
 const { title, lang = 'en' } = Astro.props;
 const seo = seoLinks(Astro.url.pathname, lang);
@@ -56,6 +57,7 @@ const pageUrl = seo.canonical;
 		<slot />
     <Footer lang={lang} />
 	<script>import "../scripts/i18n-client";</script>
+	<Analytics />
 	</body>
 </html>
 

@@ -52,6 +52,19 @@ const formattedDate = post.data.pubDate.toLocaleDateString(lang === 'en' ? 'en-U
   day: 'numeric',
 });
 
+// Posts ordenados para navegacao prev/next (mais recente primeiro)
+const allPosts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+const postIndex = allPosts.findIndex((p) => p.slug === post.slug);
+const newerPost = postIndex > 0 ? allPosts[postIndex - 1] : null;
+const olderPost = postIndex < allPosts.length - 1 ? allPosts[postIndex + 1] : null;
+const enLookup = lang === 'en' ? await getCollection('blogEn') : [];
+const postNavTitle = (p: typeof post) => {
+  const en = enLookup.find((e) => e.slug === p.slug);
+  return en?.data.title ?? (lang === 'en' ? p.data.titleEn || p.data.title : p.data.title);
+};
+
 const postUrl = `${siteConfig.url}/${lang === 'en' ? 'en' : 'pt-BR'}/blog/${post.slug}`;
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -222,7 +235,35 @@ const jsonLd = {
       </div>
     </div>
 
-    <!-- Rodapé de Navegação do Post -->
+    <!-- Navegacao Prev / Next -->
+    {(newerPost || olderPost) && (
+      <nav class="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-4" aria-label="Post navigation">
+        {newerPost ? (
+          <a
+            href={lp(`/blog/${newerPost.slug}`)}
+            class="group p-5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/60 hover:border-blue-400 dark:hover:border-blue-500 transition-colors"
+          >
+            <span class="block text-xs font-semibold text-slate-400 dark:text-slate-500 mb-1">&larr; Mais recente</span>
+            <span class="block text-sm font-bold text-slate-800 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2">
+              {postNavTitle(newerPost)}
+            </span>
+          </a>
+        ) : <span />}
+        {olderPost ? (
+          <a
+            href={lp(`/blog/${olderPost.slug}`)}
+            class="group p-5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/60 hover:border-blue-400 dark:hover:border-blue-500 transition-colors sm:text-right"
+          >
+            <span class="block text-xs font-semibold text-slate-400 dark:text-slate-500 mb-1">Anterior &rarr;</span>
+            <span class="block text-sm font-bold text-slate-800 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2">
+              {postNavTitle(olderPost)}
+            </span>
+          </a>
+        ) : <span />}
+      </nav>
+    )}
+
+    <!-- Rodape de Navegacao do Post -->
     <div class="mt-12 flex items-center justify-between">
       <a 
         href={lp('/blog')} 

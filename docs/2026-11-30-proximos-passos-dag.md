@@ -25,14 +25,14 @@ graph TD
         L[P4: pins 4 repos GitHub]
     end
 
-    subgraph BACKLOG["🔴 NÃO INICIADO — POR IMPACTO"]
-        M[Analytics: Vercel Analytics ou Plausible]
-        N[RSS feed /blog/rss.xml]
-        O[Cases index com filtros por tag]
-        P[Performance: image optimize, font preload]
-        Q[CI: GitHub Action rodando astro check + E2E]
-        R[Blog: series/navegação prev-next]
-        S[Search: Pagefind ou Algolia leve]
+    subgraph BACKLOG["✅ ENTREGUE NESTA SPRINT / 🔴 RESTANTE"]
+        M[Analytics: Vercel Analytics ✅]
+        N[RSS feed /en/rss.xml + /pt-BR/rss.xml ✅]
+        O[Cases index com filtros por tag 🔴]
+        P[Performance: image optimize, font preload 🔴]
+        Q[CI: astro check + build + E2E ✅]
+        R[Blog: prev/next navigation ✅]
+        S[Search: Pagefind ou Algolia leve 🔴]
     end
 
     G --> I
@@ -50,12 +50,12 @@ graph TD
 | J | `contactEmail` real | ⏳ **precisa do seu email** | 1 linha `site.ts` | formulário funciona de verdade | você passa, eu aplico |
 | K | OG image por post | 🔴 | médio | compartilhamento social | eu |
 | L | pins repos | ⏳ manual | 2 min | altíssimo | **você** |
-| M | analytics | 🔴 | baixo | saber de onde vem tráfego | eu |
-| N | RSS | 🔴 | baixo | leitores/devs seguem blog | eu |
+| M | analytics | ✅ `@vercel/analytics` nos 2 layouts | — | tráfego | feito |
+| N | RSS | ✅ `/en/rss.xml` + `/pt-BR/rss.xml` (`@astrojs/rss`, locale-aware) | — | leitores | feito |
 | O | filtro cases | 🔴 | médio | UX vitrine | eu |
 | P | perf images/fonts | 🔴 | baixo | Core Web Vitals | eu |
-| Q | CI check+E2E | 🔴 | médio | previne regressão em PR | eu |
-| R | prev/next post | 🔴 | baixo | tempo de sessão | eu |
+| Q | CI check+E2E | ✅ steps `astro check`+`build` no `playwright.yml` | — | previne regressão | feito |
+| R | prev/next post | ✅ cards "Mais recente/Anterior" locale-aware | — | tempo de sessão | feito |
 | S | busca site-wide | 🔴 | médio | UX | eu |
 
 ## Decisões registradas nesta sprint
