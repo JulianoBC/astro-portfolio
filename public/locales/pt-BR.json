@@ -109,5 +109,14 @@
   "cases.cat.data-pipeline": "Pipeline de Dados",
   "search.title": "Busca",
   "search.subtitle": "Busca full-text em todo o site — artigos, cases e páginas.",
-  "footer.nav.search": "Buscar"
+  "footer.nav.search": "Buscar",
+  "404.badge": "Erro 404 • Rota Inexistente",
+  "404.title": "Página não encontrada",
+  "404.subtitle": "O link que você seguiu pode estar quebrado, desatualizado ou a página pode ter sido realocada durante uma refatoração.",
+  "404.backHome": "Voltar ao Início",
+  "404.exploreBlog": "Explorar Artigos do Blog",
+  "404.shortcuts": "Atalhos Recomendados",
+  "404.post1": "Arquitetura Offline-First com SQLite",
+  "404.post2": "Go para Microsserviços & Concorrência",
+  "404.contactPage": "Página de Contato"
 }

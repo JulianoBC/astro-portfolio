@@ -109,5 +109,14 @@
   "cases.cat.data-pipeline": "Data Pipeline",
   "search.title": "Search",
   "search.subtitle": "Full-text search across the whole site — articles, cases and pages.",
-  "footer.nav.search": "Search"
+  "footer.nav.search": "Search",
+  "404.badge": "Error 404 • Route Not Found",
+  "404.title": "Page not found",
+  "404.subtitle": "The link you followed may be broken, outdated, or the page may have been moved during a refactor.",
+  "404.backHome": "Back to Home",
+  "404.exploreBlog": "Explore Blog Articles",
+  "404.shortcuts": "Recommended shortcuts",
+  "404.post1": "Offline-First Architecture with SQLite",
+  "404.post2": "Go for Microservices & Concurrency",
+  "404.contactPage": "Contact Page"
 }
