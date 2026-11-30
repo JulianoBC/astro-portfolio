@@ -29,7 +29,7 @@ interface SiteConfig {
 export const siteConfig: SiteConfig = {
   title: "Juliano BC",
   url: "https://julianobc.vercel.app",
-  contactEmail: "",
+  contactEmail: "jubcap@gmail.com",
   description: "Desenvolvedor FullStack focado em construir sistemas escaláveis, resilientes e de alta performance. Uno evolução técnica contínua e pragmatismo para transformar desafios complexos em soluções eficientes.",
   profileImage: "/perfilfacebook-opt.jpg",
   ogImage: "/og.png",

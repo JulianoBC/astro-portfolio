@@ -47,9 +47,9 @@ graph TD
 |---|------|--------|---------|---------|------|
 | A–H | Base completa | ✅ pushed | — | — | feito |
 | I | redirects 308 | ⏳ ~2 sem estável | 1 linha `vercel.json` | SEO | eu, depois |
-| J | `contactEmail` real | ⏳ **precisa do seu email** | 1 linha `site.ts` | formulário funciona de verdade | você passa, eu aplico |
+| J | `contactEmail` real | ✅ `jubcap@gmail.com` em `siteConfig` | — | formsubmit ativo | feito |
 | K | OG image por post | ✅ 56 PNGs via `gen-og-content.mjs`, prop `ogImage` nos layouts | — | compartilhamento | feito |
-| L | pins repos | ⏳ manual | 2 min | altíssimo | **você** |
+| L | pins repos | ✅ feito pelo dono | — | vitrine GitHub | feito |
 | M | analytics | ✅ `@vercel/analytics` nos 2 layouts | — | tráfego | feito |
 | N | RSS | ✅ `/en/rss.xml` + `/pt-BR/rss.xml` (`@astrojs/rss`, locale-aware) | — | leitores | feito |
 | O | filtro cases | ✅ pills por `category` + spec E2E | — | UX vitrine | feito |
