@@ -78,7 +78,11 @@ graph TD
 ## Gate final de validação
 
 - [x] `npm run build` → 65 páginas, sitemap-index.xml gerado
-- [x] `npm run test:e2e` → 15/15
-- [ ] Deploy Vercel → verificar `/sitemap-index.xml` e `/robots.txt` no ar
+- [x] `npm run test:e2e` → 18/18
+- [x] Deploy Vercel verificado ao vivo (2026-11-30): `/en/`, `/pt-BR/`,
+  `/en/search`, `/pt-BR/search`, `/en/rss.xml`, `/sitemap-index.xml`,
+  `/robots.txt`, `/og/*`, `/pagefind/*` — todos 200
+- [x] Fix pós-deploy: adapter Vercel copia dist antes do postbuild —
+  pagefind assets precisavam de cp extra para `.vercel/output/static`
 - [ ] Preencher `contactEmail` em `siteConfig` (desbloqueia formsubmit)
 - [ ] Opcional: Search Console submit do sitemap
