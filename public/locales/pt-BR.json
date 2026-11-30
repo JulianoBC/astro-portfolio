@@ -97,5 +97,14 @@
   "blog.inTag": "em",
   "blog.forQuery": "para",
   "blog.clearFiltersShort": "Limpar filtros",
-  "blog.allTags": "Todos"
+  "blog.allTags": "Todos",
+  "cases.filter.all": "Todos",
+  "cases.cat.ai": "IA",
+  "cases.cat.edtech": "EdTech",
+  "cases.cat.desktop-tooling": "Desktop",
+  "cases.cat.legacy": "Legado",
+  "cases.cat.licensing": "Licenciamento",
+  "cases.cat.offline-first": "Offline-First",
+  "cases.cat.payments": "Pagamentos",
+  "cases.cat.data-pipeline": "Pipeline de Dados"
 }
