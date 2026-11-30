@@ -27,7 +27,7 @@ const allTags = Array.from(
 ---
 
 <LayoutBlog lang={lang} title={`Blog - ${siteConfig.title}`}>
-  <div class="px-4 sm:px-6 lg:px-8 py-8" x-data="blogSearch()" x-init="init()">
+  <div class="px-4 sm:px-6 lg:px-8 py-8" id="blog-search-root">
     <header class="mb-12 text-center">
       <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4" data-translate-key="blog.title">
         Blog & Artigos Técnicos
@@ -42,8 +42,7 @@ const allTags = Array.from(
         <div class="relative max-w-md mx-auto">
           <input
             type="text"
-            x-model="query"
-            @input="search()"
+            id="blog-search-input"
             placeholder="Buscar por termos, tópicos..." data-translate-attr="placeholder:blog.searchPlaceholder"
             class="w-full px-4 py-3 pl-12 pr-4 text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
           />
@@ -64,9 +63,8 @@ const allTags = Array.from(
             </svg>
           </div>
           <button
-            x-show="query.length > 0"
-            @click="clearSearch()"
-            class="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer"
+            id="blog-search-clear"
+            class="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer hidden"
           >
             <svg
               class="h-5 w-5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
@@ -83,45 +81,20 @@ const allTags = Array.from(
           </button>
         </div>
 
-        <!-- Tag Filter Pills -->
-        <div class="mt-5 flex flex-wrap items-center justify-center gap-2">
-          <button
-            type="button"
-            @click="filterByTag('')"
-            :class="selectedTag === '' ? 'bg-blue-600 text-white shadow-sm shadow-blue-500/25' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80 hover:bg-slate-100 dark:hover:bg-slate-700'"
-            class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer"
-          >
-            #Todos
-          </button>
-          
-          <template x-for="tag in allTagsList" :key="tag">
-            <button
-              type="button"
-              @click="filterByTag(tag)"
-              :class="selectedTag === tag ? 'bg-blue-600 text-white shadow-sm shadow-blue-500/25' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80 hover:bg-slate-100 dark:hover:bg-slate-700'"
-              class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer"
-              x-text="'#' + tag"
-            >
-            </button>
-          </template>
-        </div>
+        <!-- Tag Filter Pills (renderizado por JS) -->
+        <div id="blog-tag-pills" class="mt-5 flex flex-wrap items-center justify-center gap-2"></div>
 
         <!-- Search & Filter Status Counter -->
         <div
-          x-show="isFiltering"
-          class="mt-4 text-sm text-slate-600 dark:text-slate-400 flex items-center justify-center gap-2"
+          id="blog-filter-status"
+          class="mt-4 text-sm text-slate-600 dark:text-slate-400 hidden"
         >
-          <span>
-            <strong x-text="filteredPosts.length"></strong>
-            <span x-text="filteredPosts.length === 1 ? t('blog.foundOne') : t('blog.foundMany')"></span>
-            <span x-show="selectedTag !== ''" x-text="' ' + t('blog.inTag') + ' #' + selectedTag"></span>
-            <span x-show="query.length > 0" x-text="' ' + t('blog.forQuery') + ' \"' + query + '\"'"></span>
-          </span>
+          <span id="blog-filter-status-text"></span>
           <button
-            @click="clearAllFilters()"
+            id="blog-filter-clear"
             class="text-xs text-blue-600 dark:text-blue-400 hover:underline font-semibold cursor-pointer"
           >
-            (<span x-text="t('blog.clearFiltersShort')"></span>)
+            (<span id="blog-filter-clear-label"></span>)
           </button>
         </div>
       </div>
@@ -129,77 +102,17 @@ const allTags = Array.from(
 
     <div class="max-w-7xl mx-auto">
       <!-- Featured Post (visível quando não há nenhum filtro ativo) -->
-      <div class="mb-12" x-show="!isFiltering">
+      <div class="mb-12" id="blog-featured-wrap">
         <BlogFeatured />
       </div>
 
       <!-- Posts Grid - Resultados dinâmicos quando há filtro ou busca ativa -->
-      <div x-show="isFiltering">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <template x-for="post in filteredPosts" :key="post.slug">
-            <article
-              class="bg-white dark:bg-slate-800 rounded-xl shadow-md overflow-hidden border border-slate-200/80 dark:border-slate-700/80 hover:shadow-lg transition-all duration-300"
-            >
-              <div class="p-6">
-                <div
-                  class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-3"
-                >
-                  <time x-text="formatDate(post.pubDate)"></time>
-                  <span x-show="post.readingTime">•</span>
-                  <span x-show="post.readingTime" class="font-medium text-emerald-600 dark:text-emerald-400" x-text="'⏱️ ' + post.readingTime + ' min'"></span>
-                  <span>•</span>
-                  <div class="flex gap-1.5 flex-wrap">
-                    <template x-for="tag in post.tags" :key="tag">
-                      <button
-                        type="button"
-                        @click="filterByTag(tag)"
-                        :class="selectedTag === tag ? 'bg-blue-600 text-white' : 'bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200/50 dark:border-blue-800/50'"
-                        class="px-2 py-0.5 rounded text-[11px] font-semibold hover:opacity-80 transition-opacity cursor-pointer"
-                        x-text="'#' + tag"></button>
-                    </template>
-                  </div>
-                </div>
-
-                <h2
-                  class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-3 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-                >
-                  <a
-                    :href="'/${lang === 'pt-BR' ? 'pt-BR' : 'en'}/blog/' + post.slug"
-                    x-text="displayTitle(post)"></a>
-                </h2>
-
-                <p
-                  class="text-slate-600 dark:text-slate-300 text-sm mb-4 line-clamp-3 leading-relaxed"
-                  x-text="displayDesc(post)"
-                >
-                </p>
-
-                <a
-                  :href="'/${lang === 'pt-BR' ? 'pt-BR' : 'en'}/blog/' + post.slug"
-                  class="inline-flex items-center text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300"
-                >
-                  <span x-text="t('post.readFull')"></span>
-                  <svg
-                    class="ml-1 w-4 h-4"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M9 5l7 7-7 7"></path>
-                  </svg>
-                </a>
-              </div>
-            </article>
-          </template>
-        </div>
+      <div id="blog-filtered-wrap" class="hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8" id="blog-filtered-list"></div>
       </div>
 
       <!-- Server-rendered posts (quando nenhum filtro está ativo) -->
-      <div x-show="!isFiltering">
+      <div id="blog-all-posts">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {
             sortedPosts.map((post) => {
@@ -224,8 +137,8 @@ const allTags = Array.from(
 
       <!-- No Results Message -->
       <div
-        x-show="isFiltering && filteredPosts.length === 0"
-        class="text-center py-16"
+        id="blog-empty-filtered"
+        class="text-center py-16 hidden"
       >
         <div class="text-slate-400 mb-4">
           <svg
@@ -249,7 +162,7 @@ const allTags = Array.from(
         </p>
         <button
           type="button"
-          @click="clearAllFilters()"
+          id="blog-empty-clear"
           class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-blue-600 text-white hover:bg-blue-700 transition-colors shadow-sm cursor-pointer"
         >
           <span data-translate-key="blog.clearFilters">Limpar Todos os Filtros</span>
@@ -257,7 +170,7 @@ const allTags = Array.from(
       </div>
 
       <!-- Empty State -->
-      <div x-show="sortedPosts.length === 0" class="text-center py-12">
+      <div id="blog-empty-all" class="text-center py-12 hidden">
         <p class="text-slate-600 dark:text-slate-400" data-translate-key="blog.empty">
           Nenhum artigo publicado no momento.
         </p>
@@ -266,107 +179,186 @@ const allTags = Array.from(
   </div>
 </LayoutBlog>
 
-<script
-  define:vars={{
-    posts: posts.map((post) => {
-      const words = (post.body || '').trim().split(/\s+/).filter(Boolean).length;
-      const readingTime = Math.max(1, Math.ceil(words / 200));
-      return {
-        title: post.data.title,
-        titleEn: post.data.titleEn || post.data.title,
-        description: post.data.description,
-        descriptionEn: post.data.descriptionEn || post.data.description,
-        slug: post.slug,
-        pubDate: post.data.pubDate.toISOString(),
-        tags: post.data.tags || [],
-        readingTime,
+<script type="application/json" id="blog-data" set:html={JSON.stringify({
+  posts: posts.map((post) => {
+    const words = (post.body || '').trim().split(/\s+/).filter(Boolean).length;
+    const readingTime = Math.max(1, Math.ceil(words / 200));
+    return {
+      title: post.data.title,
+      titleEn: post.data.titleEn || post.data.title,
+      description: post.data.description,
+      descriptionEn: post.data.descriptionEn || post.data.description,
+      slug: post.slug,
+      pubDate: post.data.pubDate.toISOString(),
+      tags: post.data.tags || [],
+      readingTime,
+    };
+  }),
+  tags: allTags,
+})} />
+
+<script>
+  // Blog search + tag filter em vanilla JS (sem Alpine — o script define:vars
+  // emitia apos </html> e o registro Alpine.data sempre chegava tarde demais).
+  const BLOG_FALLBACKS = {
+    en: {
+      'blog.foundOne': 'article found', 'blog.foundMany': 'articles found',
+      'blog.inTag': 'in', 'blog.forQuery': 'for',
+      'blog.clearFiltersShort': 'Clear filters', 'post.readFull': 'Read full article',
+      'blog.allTags': 'All',
+    },
+    'pt-BR': {
+      'blog.foundOne': 'artigo encontrado', 'blog.foundMany': 'artigos encontrados',
+      'blog.inTag': 'em', 'blog.forQuery': 'para',
+      'blog.clearFiltersShort': 'Limpar filtros', 'post.readFull': 'Ler artigo completo',
+      'blog.allTags': 'Todos',
+    },
+  };
+
+  function initBlogSearch() {
+    const root = document.getElementById('blog-search-root');
+    if (!root || root.dataset.bound === '1') return;
+    root.dataset.bound = '1';
+
+    const dataEl = document.getElementById('blog-data');
+    if (!dataEl) return;
+    const { posts: allPosts, tags: allTagsList } = JSON.parse(dataEl.textContent);
+
+    const els = {
+      input: document.getElementById('blog-search-input'),
+      clearBtn: document.getElementById('blog-search-clear'),
+      pills: document.getElementById('blog-tag-pills'),
+      status: document.getElementById('blog-filter-status'),
+      statusText: document.getElementById('blog-filter-status-text'),
+      clearLabel: document.getElementById('blog-filter-clear-label'),
+      filterClear: document.getElementById('blog-filter-clear'),
+      featured: document.getElementById('blog-featured-wrap'),
+      filteredWrap: document.getElementById('blog-filtered-wrap'),
+      filteredList: document.getElementById('blog-filtered-list'),
+      allPosts: document.getElementById('blog-all-posts'),
+      emptyFiltered: document.getElementById('blog-empty-filtered'),
+      emptyClear: document.getElementById('blog-empty-clear'),
+      emptyAll: document.getElementById('blog-empty-all'),
+    };
+    if (!els.input || !els.filteredList) return;
+
+    const isPt = document.documentElement.lang === 'pt-BR';
+    const dateLocale = isPt ? 'pt-BR' : 'en-US';
+    const fallbacks = BLOG_FALLBACKS[isPt ? 'pt-BR' : 'en'];
+    const t = (key) => (window.__i18n && window.__i18n[key]) || fallbacks[key] || key;
+    const titleOf = (p) => (isPt ? p.title : p.titleEn || p.title);
+    const descOf = (p) => (isPt ? p.description : p.descriptionEn || p.description);
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    let query = '';
+    let selectedTag = '';
+    let filteredPosts = [...allPosts];
+
+    const isFiltering = () => query.trim().length > 0 || selectedTag !== '';
+
+    function applyFilters() {
+      const q = query.toLowerCase().trim();
+      const tag = selectedTag.toLowerCase().trim();
+      filteredPosts = allPosts.filter((post) => {
+        const matchesQuery = !q || (
+          post.title.toLowerCase().includes(q) ||
+          (post.titleEn || '').toLowerCase().includes(q) ||
+          post.description.toLowerCase().includes(q) ||
+          (post.descriptionEn || '').toLowerCase().includes(q) ||
+          post.tags.some((tg) => tg.toLowerCase().includes(q))
+        );
+        const matchesTag = !tag || post.tags.some((tg) => tg.toLowerCase() === tag);
+        return matchesQuery && matchesTag;
+      });
+      render();
+    }
+
+    function cardHtml(post) {
+      const url = `/${isPt ? 'pt-BR' : 'en'}/blog/${post.slug}`;
+      const date = new Date(post.pubDate).toLocaleDateString(dateLocale, {
+        year: 'numeric', month: 'long', day: 'numeric',
+      });
+      const tagBtns = post.tags.map((tag) => {
+        const active = tag === selectedTag;
+        const cls = active
+          ? 'bg-blue-600 text-white'
+          : 'bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200/50 dark:border-blue-800/50';
+        return `<button type="button" class="blog-tag-chip ${cls} px-2 py-0.5 rounded text-[11px] font-semibold hover:opacity-80 transition-opacity cursor-pointer" data-tag="${esc(tag)}">#${esc(tag)}</button>`;
+      }).join('');
+      return `<article class="bg-white dark:bg-slate-800 rounded-xl shadow-md overflow-hidden border border-slate-200/80 dark:border-slate-700/80 hover:shadow-lg transition-all duration-300">
+        <div class="p-6">
+          <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-3">
+            <time>${date}</time>
+            ${post.readingTime ? `<span>•</span><span class="font-medium text-emerald-600 dark:text-emerald-400">⏱️ ${post.readingTime} min</span>` : ''}
+            <span>•</span>
+            <div class="flex gap-1.5 flex-wrap">${tagBtns}</div>
+          </div>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-3 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+            <a href="${url}">${esc(titleOf(post))}</a>
+          </h2>
+          <p class="text-slate-600 dark:text-slate-300 text-sm mb-4 line-clamp-3 leading-relaxed">${esc(descOf(post))}</p>
+          <a href="${url}" class="inline-flex items-center text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300">
+            <span>${esc(t('post.readFull'))}</span>
+            <svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+          </a>
+        </div>
+      </article>`;
+    }
+
+    function renderPills() {
+      const mk = (label, tag, isAll) => {
+        const active = isAll ? selectedTag === '' : selectedTag === tag;
+        const cls = active
+          ? 'bg-blue-600 text-white shadow-sm shadow-blue-500/25'
+          : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80 hover:bg-slate-100 dark:hover:bg-slate-700';
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `${isAll ? 'px-3.5' : 'px-3'} py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${cls}`;
+        b.textContent = '#' + label;
+        b.addEventListener('click', () => { selectedTag = tag; applyFilters(); });
+        return b;
       };
-    }),
-    availableTags: allTags,
-  }}
->
-  // Blog search and tag filter functionality with Alpine.js
-  document.addEventListener("alpine:init", () => {
-    Alpine.data("blogSearch", () => ({
-      query: "",
-      selectedTag: "",
-      allPosts: [],
-      filteredPosts: [],
-      allTagsList: [],
-      isPt: false,
+      els.pills.replaceChildren(mk(t('blog.allTags'), '', true));
+      allTagsList.forEach((tag) => els.pills.appendChild(mk(tag, tag, false)));
+    }
 
-      t(key) {
-        const dict = window.__i18n || {};
-        return dict[key] || key;
-      },
+    function render() {
+      const filtering = isFiltering();
+      els.featured.classList.toggle('hidden', filtering);
+      els.allPosts.classList.toggle('hidden', filtering);
+      els.filteredWrap.classList.toggle('hidden', !filtering);
+      els.status.classList.toggle('hidden', !filtering);
+      els.emptyFiltered.classList.toggle('hidden', !(filtering && filteredPosts.length === 0));
+      els.emptyAll.classList.toggle('hidden', allPosts.length !== 0);
+      els.clearBtn.classList.toggle('hidden', query.length === 0);
 
-      displayTitle(post) {
-        return this.isPt ? post.title : (post.titleEn || post.title);
-      },
+      if (filtering) {
+        els.filteredList.innerHTML = filteredPosts.map(cardHtml).join('');
+        const n = filteredPosts.length;
+        let text = `<strong>${n}</strong> ${n === 1 ? t('blog.foundOne') : t('blog.foundMany')}`;
+        if (selectedTag) text += ` ${t('blog.inTag')} #${esc(selectedTag)}`;
+        if (query.trim()) text += ` ${t('blog.forQuery')} \u201C${esc(query.trim())}\u201D`;
+        els.statusText.innerHTML = text;
+        els.clearLabel.textContent = t('blog.clearFiltersShort');
+      }
+      renderPills();
+    }
 
-      displayDesc(post) {
-        return this.isPt ? post.description : (post.descriptionEn || post.description);
-      },
+    els.input.addEventListener('input', () => { query = els.input.value; applyFilters(); });
+    els.clearBtn.addEventListener('click', () => { query = ''; els.input.value = ''; applyFilters(); });
+    els.filterClear.addEventListener('click', () => { query = ''; selectedTag = ''; els.input.value = ''; applyFilters(); });
+    els.emptyClear.addEventListener('click', () => { query = ''; selectedTag = ''; els.input.value = ''; applyFilters(); });
+    // delegacao para tags dentro dos cards filtrados
+    els.filteredList.addEventListener('click', (e) => {
+      const chip = e.target.closest('.blog-tag-chip');
+      if (chip) { selectedTag = chip.dataset.tag; applyFilters(); }
+    });
 
-      get isFiltering() {
-        return this.query.trim().length > 0 || this.selectedTag !== "";
-      },
+    render();
+    // i18n-client carrega os JSONs de locale de forma assincrona
+    document.addEventListener('i18n:applied', renderPills);
+  }
 
-      init() {
-        this.allPosts = posts;
-        this.filteredPosts = [...this.allPosts];
-        this.allTagsList = availableTags;
-        this.isPt = document.documentElement.lang === "pt-BR";
-      },
-
-      filterByTag(tag) {
-        this.selectedTag = this.selectedTag === tag ? "" : tag;
-        this.applyFilters();
-      },
-
-      search() {
-        this.applyFilters();
-      },
-
-      applyFilters() {
-        const q = this.query.toLowerCase().trim();
-        const tag = this.selectedTag.toLowerCase().trim();
-
-        this.filteredPosts = this.allPosts.filter((post) => {
-          const matchesQuery = !q || (
-            post.title.toLowerCase().includes(q) ||
-            (post.titleEn || "").toLowerCase().includes(q) ||
-            post.description.toLowerCase().includes(q) ||
-            (post.descriptionEn || "").toLowerCase().includes(q) ||
-            post.tags.some((t) => t.toLowerCase().includes(q))
-          );
-
-          const matchesTag = !tag || post.tags.some((t) => t.toLowerCase() === tag);
-
-          return matchesQuery && matchesTag;
-        });
-      },
-
-      clearSearch() {
-        this.query = "";
-        this.applyFilters();
-      },
-
-      clearAllFilters() {
-        this.query = "";
-        this.selectedTag = "";
-        this.applyFilters();
-      },
-
-      formatDate(dateString) {
-        return new Date(dateString).toLocaleDateString(
-          this.isPt ? "pt-BR" : "en-US",
-          {
-          year: "numeric",
-          month: "long",
-          day: "numeric",
-        });
-      },
-    }));
-  });
+  initBlogSearch();
+  document.addEventListener('astro:page-load', initBlogSearch);
 </script>

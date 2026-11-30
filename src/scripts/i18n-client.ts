@@ -39,25 +39,29 @@ async function applyI18n() {
     const value = key && translations[key];
     if (value) el.setAttribute('aria-label', value);
   });
+
+  document.dispatchEvent(new Event('i18n:applied'));
 }
 
 // Preserva scroll ao trocar de idioma: salva posicao no clique do
-// toggle de locale e restaura apos o load da pagina destino.
+// toggle de locale e restaura apos a navegacao (astro:page-load cobre
+// ViewTransitions — 'load' nao dispara em navegacao SPA).
 document.addEventListener('click', (e) => {
-  const toggle = (e.target as HTMLElement).closest?.('.language-toggle');
-  if (toggle) sessionStorage.setItem('i18n-scroll', String(window.scrollY));
+  const t = (e.target as HTMLElement).closest?.('.language-toggle');
+  if (t) sessionStorage.setItem('i18n-scroll', String(window.scrollY));
 });
 
-const savedScroll = sessionStorage.getItem('i18n-scroll');
-if (savedScroll !== null) {
+function restoreScroll() {
+  const savedScroll = sessionStorage.getItem('i18n-scroll');
+  if (savedScroll === null) return;
   sessionStorage.removeItem('i18n-scroll');
   const y = parseInt(savedScroll, 10);
   const restore = () => window.scrollTo(0, y);
-  if (document.readyState === 'complete') restore();
-  else window.addEventListener('load', restore);
-  // fallback caso 'load' ja tenha disparado ou demore
-  setTimeout(restore, 300);
+  requestAnimationFrame(restore);
+  setTimeout(restore, 120);
+  setTimeout(restore, 400);
 }
+document.addEventListener('astro:page-load', restoreScroll);
 
 function runI18n() {
   applyI18n();

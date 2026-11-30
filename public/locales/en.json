@@ -96,5 +96,6 @@
   "blog.foundMany": "articles found",
   "blog.inTag": "in",
   "blog.forQuery": "for",
-  "blog.clearFiltersShort": "Clear filters"
+  "blog.clearFiltersShort": "Clear filters",
+  "blog.allTags": "All"
 }
