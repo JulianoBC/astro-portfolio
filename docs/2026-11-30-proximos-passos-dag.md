@@ -84,5 +84,7 @@ graph TD
   `/robots.txt`, `/og/*`, `/pagefind/*` — todos 200
 - [x] Fix pós-deploy: adapter Vercel copia dist antes do postbuild —
   pagefind assets precisavam de cp extra para `.vercel/output/static`
+- [x] Re-verificado ao vivo: security headers ativos, `/search`→307→`/en/search`,
+  404 serve markup i18n, theme-color presente
 - [ ] Preencher `contactEmail` em `siteConfig` (desbloqueia formsubmit)
 - [ ] Opcional: Search Console submit do sitemap
