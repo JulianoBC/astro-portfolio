@@ -11,7 +11,13 @@
 | Build | `astro build` | gera todas as páginas estáticas (59+), falha em rota/collection quebrada | `npm run build` |
 | Unit | `vitest` | lógica pura (helpers, parsers) | `npm run test` |
 | DOM real | Ego Lite / chrome-devtools MCP | cliques, Alpine, localStorage, ViewTransitions | manual/agent |
-| E2E (futuro) | Playwright | fluxos completos em CI | não instalado ainda |
+| E2E | **Playwright** (`npm run test:e2e`) | fluxos completos contra `astro preview` | `npx playwright test` |
+
+> Playwright roda contra `astro preview` (build de prod), não `astro dev`:
+> o dev server não injeta Alpine de forma confiável. Specs em `tests/`:
+> `theme.spec.ts` (toggles + atração + persistência + SPA), `i18n.spec.ts`
+> (rotas, toggle, cards EN/PT, scroll), `blog.spec.ts` (h1, busca, tags,
+> empty states). 15 testes, ~31s.
 
 ## 2. Regressões reais já encontradas (checklist de fumaça)
 
@@ -66,6 +72,11 @@ Estas quebraram em produção e devem entrar em qualquer smoke test:
 
 ## 5. Débito técnico conhecido
 
-- `contact.astro` tem sistema de tradução próprio duplicado (não usa `i18n-client.ts`)
-- `LanguageSwitcher.astro` é componente morto (só `console.log`) — remover
+- ~~`contact.astro` i18n duplicado~~ — removido; usa `window.__i18n`
+- ~~`LanguageSwitcher.astro` morto~~ — deletado
 - Redirects `/blog` → `/en/blog` ainda são 307; virar 308 após ~2 semanas estável
+- Blog search reescrito em vanilla JS — Alpine.data em script `define:vars`
+  nunca registrava a tempo (script emitido após `</html>`); se voltar a usar
+  Alpine.data, registrar via `<script>` module com `import Alpine from 'alpinejs'`
+- Dev server (`astro dev`) pode servir página sem Alpine se foi iniciado antes
+  de mudanças de config — restart resolve; testes sempre contra `preview`
