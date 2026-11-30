@@ -28,8 +28,8 @@ graph TD
     subgraph BACKLOG["✅ ENTREGUE NESTA SPRINT / 🔴 RESTANTE"]
         M[Analytics: Vercel Analytics ✅]
         N[RSS feed /en/rss.xml + /pt-BR/rss.xml ✅]
-        O[Cases index com filtros por tag 🔴]
-        P[Performance: image optimize, font preload 🔴]
+        O[Cases index filtro por categoria ✅]
+        P[Performance: avatar -95%, fonts async ✅]
         Q[CI: astro check + build + E2E ✅]
         R[Blog: prev/next navigation ✅]
         S[Search: Pagefind ou Algolia leve 🔴]
@@ -52,8 +52,8 @@ graph TD
 | L | pins repos | ⏳ manual | 2 min | altíssimo | **você** |
 | M | analytics | ✅ `@vercel/analytics` nos 2 layouts | — | tráfego | feito |
 | N | RSS | ✅ `/en/rss.xml` + `/pt-BR/rss.xml` (`@astrojs/rss`, locale-aware) | — | leitores | feito |
-| O | filtro cases | 🔴 | médio | UX vitrine | eu |
-| P | perf images/fonts | 🔴 | baixo | Core Web Vitals | eu |
+| O | filtro cases | ✅ pills por `category` + spec E2E | — | UX vitrine | feito |
+| P | perf images/fonts | ✅ avatar 461→23KB, fonts async | — | Core Web Vitals | feito |
 | Q | CI check+E2E | ✅ steps `astro check`+`build` no `playwright.yml` | — | previne regressão | feito |
 | R | prev/next post | ✅ cards "Mais recente/Anterior" locale-aware | — | tempo de sessão | feito |
 | S | busca site-wide | 🔴 | médio | UX | eu |
