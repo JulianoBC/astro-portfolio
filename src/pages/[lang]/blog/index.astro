@@ -113,15 +113,15 @@ const allTags = Array.from(
         >
           <span>
             <strong x-text="filteredPosts.length"></strong>
-            <span x-text="filteredPosts.length === 1 ? 'artigo encontrado' : 'artigos encontrados'"></span>
-            <span x-show="selectedTag !== ''" x-text="' em #' + selectedTag"></span>
-            <span x-show="query.length > 0" x-text="' para \"' + query + '\"'"></span>
+            <span x-text="filteredPosts.length === 1 ? t('blog.foundOne') : t('blog.foundMany')"></span>
+            <span x-show="selectedTag !== ''" x-text="' ' + t('blog.inTag') + ' #' + selectedTag"></span>
+            <span x-show="query.length > 0" x-text="' ' + t('blog.forQuery') + ' \"' + query + '\"'"></span>
           </span>
           <button
             @click="clearAllFilters()"
             class="text-xs text-blue-600 dark:text-blue-400 hover:underline font-semibold cursor-pointer"
           >
-            (Limpar filtros)
+            (<span x-text="t('blog.clearFiltersShort')"></span>)
           </button>
         </div>
       </div>
@@ -164,21 +164,21 @@ const allTags = Array.from(
                   class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-3 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                 >
                   <a
-                    :href="'${'/'+ (lang==='pt-BR'?'pt-BR':'en')}/blog/' + post.slug"
-                    x-text="post.title"></a>
+                    :href="'/${lang === 'pt-BR' ? 'pt-BR' : 'en'}/blog/' + post.slug"
+                    x-text="displayTitle(post)"></a>
                 </h2>
 
                 <p
                   class="text-slate-600 dark:text-slate-300 text-sm mb-4 line-clamp-3 leading-relaxed"
-                  x-text="post.description"
+                  x-text="displayDesc(post)"
                 >
                 </p>
 
                 <a
-                  :href="'${'/'+ (lang==='pt-BR'?'pt-BR':'en')}/blog/' + post.slug"
+                  :href="'/${lang === 'pt-BR' ? 'pt-BR' : 'en'}/blog/' + post.slug"
                   class="inline-flex items-center text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300"
                 >
-                  Ler artigo completo
+                  <span x-text="t('post.readFull')"></span>
                   <svg
                     class="ml-1 w-4 h-4"
                     fill="none"
@@ -208,7 +208,9 @@ const allTags = Array.from(
               return (
                 <PostPreview
                   title={post.data.title}
+                  titleEn={post.data.titleEn}
                   description={post.data.description}
+                  descriptionEn={post.data.descriptionEn}
                   pubDate={post.data.pubDate}
                   tags={post.data.tags}
                   slug={post.slug}
@@ -271,7 +273,9 @@ const allTags = Array.from(
       const readingTime = Math.max(1, Math.ceil(words / 200));
       return {
         title: post.data.title,
+        titleEn: post.data.titleEn || post.data.title,
         description: post.data.description,
+        descriptionEn: post.data.descriptionEn || post.data.description,
         slug: post.slug,
         pubDate: post.data.pubDate.toISOString(),
         tags: post.data.tags || [],
@@ -289,6 +293,20 @@ const allTags = Array.from(
       allPosts: [],
       filteredPosts: [],
       allTagsList: [],
+      isPt: false,
+
+      t(key) {
+        const dict = window.__i18n || {};
+        return dict[key] || key;
+      },
+
+      displayTitle(post) {
+        return this.isPt ? post.title : (post.titleEn || post.title);
+      },
+
+      displayDesc(post) {
+        return this.isPt ? post.description : (post.descriptionEn || post.description);
+      },
 
       get isFiltering() {
         return this.query.trim().length > 0 || this.selectedTag !== "";
@@ -298,6 +316,7 @@ const allTags = Array.from(
         this.allPosts = posts;
         this.filteredPosts = [...this.allPosts];
         this.allTagsList = availableTags;
+        this.isPt = document.documentElement.lang === "pt-BR";
       },
 
       filterByTag(tag) {
@@ -316,7 +335,9 @@ const allTags = Array.from(
         this.filteredPosts = this.allPosts.filter((post) => {
           const matchesQuery = !q || (
             post.title.toLowerCase().includes(q) ||
+            (post.titleEn || "").toLowerCase().includes(q) ||
             post.description.toLowerCase().includes(q) ||
+            (post.descriptionEn || "").toLowerCase().includes(q) ||
             post.tags.some((t) => t.toLowerCase().includes(q))
           );
 
@@ -338,7 +359,9 @@ const allTags = Array.from(
       },
 
       formatDate(dateString) {
-        return new Date(dateString).toLocaleDateString("pt-BR", {
+        return new Date(dateString).toLocaleDateString(
+          this.isPt ? "pt-BR" : "en-US",
+          {
           year: "numeric",
           month: "long",
           day: "numeric",

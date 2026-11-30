@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 const posts = await getCollection('blog');
 const _seg = Astro.url.pathname.split('/')[1];
 const lp = (p: string) => `/${_seg.toLowerCase() === 'pt-br' ? 'pt-BR' : 'en'}${p}`;
+const dateLocale = _seg.toLowerCase() === 'pt-br' ? 'pt-BR' : 'en-US';
 const latestPosts = posts
   .filter((post) => post.slug !== 'arquitetura-offline-first-sqlite-outbox')
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
@@ -41,13 +42,13 @@ const latestPosts = posts
             </div>
             
             <h3 class="text-base font-semibold leading-snug">
-              <a href={lp(`/blog/${post.slug}`)} class="text-slate-900 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2">
+              <a href={lp(`/blog/${post.slug}`)} class="text-slate-900 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2" data-i18n-pt={post.data.title} data-i18n-en={post.data.titleEn || post.data.title}>
                 {post.data.title}
               </a>
             </h3>
             
             <time datetime={post.data.pubDate.toISOString()} class="text-xs text-slate-500 dark:text-slate-400">
-              {post.data.pubDate.toLocaleDateString('pt-BR', {
+              {post.data.pubDate.toLocaleDateString(dateLocale, {
                 year: 'numeric',
                 month: 'long',
                 day: 'numeric'

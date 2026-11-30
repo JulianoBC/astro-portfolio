@@ -91,5 +91,10 @@
   "contact.form.error.email.invalid": "Por favor, insira um email válido.",
   "contact.form.error.subject": "Assunto é obrigatório.",
   "contact.form.error.message": "Mensagem é obrigatória.",
-  "blog.linkCopied": "Link Copiado!"
+  "blog.linkCopied": "Link Copiado!",
+  "blog.foundOne": "artigo encontrado",
+  "blog.foundMany": "artigos encontrados",
+  "blog.inTag": "em",
+  "blog.forQuery": "para",
+  "blog.clearFiltersShort": "Limpar filtros"
 }

@@ -1,15 +1,18 @@
 ---
 interface Props {
   title: string;
+  titleEn?: string;
   description: string;
+  descriptionEn?: string;
   pubDate: Date;
   url: string;
   tags: string[];
   readingTime?: number;
 }
 
+const _seg = Astro.url.pathname.split('/')[1];
 const { title, titleEn, description, descriptionEn, pubDate, url, tags, readingTime } = Astro.props;
-const formattedDate = pubDate.toLocaleDateString('pt-BR', {
+const formattedDate = pubDate.toLocaleDateString(_seg.toLowerCase() === 'pt-br' ? 'pt-BR' : 'en-US', {
   year: 'numeric',
   month: 'long',
   day: 'numeric',

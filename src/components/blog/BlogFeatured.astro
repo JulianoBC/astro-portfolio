@@ -20,7 +20,9 @@ const readingTime = Math.max(1, Math.ceil(wordCount / 200));
 {featuredPost && (
   <FeaturedPost
     title={featuredPost.data.title}
+    titleEn={featuredPost.data.titleEn}
     description={featuredPost.data.description}
+    descriptionEn={featuredPost.data.descriptionEn}
     pubDate={featuredPost.data.pubDate}
     url={postUrl}
     tags={featuredPost.data.tags}

@@ -31,8 +31,8 @@ const cases = (await getCollection('cases')).sort(
               <span class="project-category">{caseEntry.data.category}</span>
               {caseEntry.data.proprietary && <span class="project-badge nda">NDA</span>}
             </div>
-            <h3 class="project-title">{caseEntry.data.title}</h3>
-            <p class="project-description">{caseEntry.data.summary}</p>
+            <h3 class="project-title" data-i18n-pt={caseEntry.data.title} data-i18n-en={caseEntry.data.titleEn || caseEntry.data.title}>{caseEntry.data.title}</h3>
+            <p class="project-description" data-i18n-pt={caseEntry.data.summary} data-i18n-en={caseEntry.data.summaryEn || caseEntry.data.summary}>{caseEntry.data.summary}</p>
             <div class="project-card-footer">
               <span class="project-density-count">
                 {caseEntry.data.density.length} <span data-translate-key="projects.concepts">conceitos de engenharia</span>
