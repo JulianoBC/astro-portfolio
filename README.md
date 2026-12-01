@@ -95,7 +95,7 @@ tests/               # Testes E2E Playwright
 
 ## 📋 Roadmap e Documentação
 
-O backlog e as melhorias futuras estão em [FUTURE_IMPROVEMENTS.md](./FUTURE_IMPROVEMENTS.md) e o histórico de versões em [CHANGELOG.md](./CHANGELOG.md). Destaques do roadmap:
+O backlog e as melhorias futuras estão em [FUTURE_IMPROVEMENTS.md](./docs/FUTURE_IMPROVEMENTS.md) e o histórico de versões em [CHANGELOG.md](./CHANGELOG.md). Destaques do roadmap:
 
 ### Em andamento
 - ⚡ Otimização contínua de performance

@@ -3,6 +3,7 @@ interface Props {
   title: string;
   lang?: 'en' | 'pt-BR';
   ogImage?: string;
+  bodyClass?: string;
 }
 
 import { siteConfig } from '../config/site';
@@ -11,7 +12,12 @@ import { ViewTransitions } from 'astro:transitions';
 import SeoHead from '../components/SeoHead.astro';
 import Analytics from '@vercel/analytics/astro';
 
-const { title, lang = 'en', ogImage } = Astro.props;
+const {
+  title,
+  lang = 'en',
+  ogImage,
+  bodyClass = 'bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100',
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -42,7 +48,8 @@ const { title, lang = 'en', ogImage } = Astro.props;
     </script>
 	    <ViewTransitions />
 	</head>
-	<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen flex flex-col transition-colors duration-300">
+	<body class={`${bodyClass} min-h-screen flex flex-col transition-colors duration-300`}>
+		<slot name="header" />
 		<slot />
     <Footer lang={lang} />
 	<script>import "../scripts/i18n-client";</script>
