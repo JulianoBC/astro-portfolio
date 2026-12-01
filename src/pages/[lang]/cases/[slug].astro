@@ -30,9 +30,10 @@ if (lang === 'en') {
 }
 const { title, titleEn, summary, summaryEn, category, density, repo, proprietary, pubDate } = caseEntry.data;
 
-const _seg = lang;
-const lp = (p: string) => `/${_seg === 'pt-BR' ? 'pt-BR' : 'en'}${p}`;
-const formattedDate = pubDate.toLocaleDateString(_seg === 'pt-BR' ? 'pt-BR' : 'en-US', {
+import { lpLang, dateLocale } from '../../../utils/i18n';
+
+const lp = (p: string) => lpLang(lang, p);
+const formattedDate = pubDate.toLocaleDateString(dateLocale(lang), {
   year: 'numeric',
   month: 'long',
   day: 'numeric',

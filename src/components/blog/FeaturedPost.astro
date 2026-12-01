@@ -10,9 +10,10 @@ interface Props {
   readingTime?: number;
 }
 
-const _seg = Astro.url.pathname.split('/')[1];
+import { localeFromPath, dateLocale } from '../../utils/i18n';
+
 const { title, titleEn, description, descriptionEn, pubDate, url, tags, readingTime } = Astro.props;
-const formattedDate = pubDate.toLocaleDateString(_seg.toLowerCase() === 'pt-br' ? 'pt-BR' : 'en-US', {
+const formattedDate = pubDate.toLocaleDateString(dateLocale(localeFromPath(Astro.url.pathname)), {
   year: 'numeric',
   month: 'long',
   day: 'numeric',

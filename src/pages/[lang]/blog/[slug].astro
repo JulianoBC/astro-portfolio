@@ -1,8 +1,7 @@
 ---
-const _seg = (Astro.params as any).lang || 'en';
-const lp = (p: string) => `/${_seg === 'pt-BR' ? 'pt-BR' : 'en'}${p}`;
 const { lang } = Astro.params as { lang: 'en' | 'pt-BR' };
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { lpLang } from '../../../utils/i18n';
 import LayoutBlog from '../../../layouts/LayoutBlog.astro';
 import { siteConfig } from '../../../config/site';
 
@@ -64,6 +63,8 @@ const postNavTitle = (p: typeof post) => {
   const en = enLookup.find((e) => e.slug === p.slug);
   return en?.data.title ?? (lang === 'en' ? p.data.titleEn || p.data.title : p.data.title);
 };
+
+const lp = (p: string) => lpLang(lang, p);
 
 const postUrl = `${siteConfig.url}/${lang === 'en' ? 'en' : 'pt-BR'}/blog/${post.slug}`;
 const jsonLd = {

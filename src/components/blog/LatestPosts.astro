@@ -1,10 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
+import { localeFromPath, lp as lpPath, dateLocale } from '../../utils/i18n';
 
 const posts = await getCollection('blog');
-const _seg = Astro.url.pathname.split('/')[1];
-const lp = (p: string) => `/${_seg.toLowerCase() === 'pt-br' ? 'pt-BR' : 'en'}${p}`;
-const dateLocale = _seg.toLowerCase() === 'pt-br' ? 'pt-BR' : 'en-US';
+const loc = localeFromPath(Astro.url.pathname);
+const lp = (p: string) => lpPath(Astro.url.pathname, p);
 const latestPosts = posts
   .filter((post) => post.slug !== 'arquitetura-offline-first-sqlite-outbox')
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
@@ -48,7 +48,7 @@ const latestPosts = posts
             </h3>
             
             <time datetime={post.data.pubDate.toISOString()} class="text-xs text-slate-500 dark:text-slate-400">
-              {post.data.pubDate.toLocaleDateString(dateLocale, {
+              {post.data.pubDate.toLocaleDateString(dateLocale(loc), {
                 year: 'numeric',
                 month: 'long',
                 day: 'numeric'

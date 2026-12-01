@@ -8,7 +8,6 @@ import Header from '../../components/header/Header.astro';
 import { siteConfig } from '../../config/site';
 
 const isEn = lang === 'en';
-const lp = (p: string) => `/${isEn ? 'en' : 'pt-BR'}${p}`;
 const title = isEn ? `Search — ${siteConfig.title}` : `Busca — ${siteConfig.title}`;
 ---
 

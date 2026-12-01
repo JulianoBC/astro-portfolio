@@ -1,8 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
 
-const _seg = Astro.url.pathname.split('/')[1];
-const lp = (p: string) => `/${_seg.toLowerCase() === 'pt-br' ? 'pt-BR' : 'en'}${p}`;
+import { lp as lpPath } from '../../utils/i18n';
+
+const lp = (p: string) => lpPath(Astro.url.pathname, p);
 const cases = (await getCollection('cases')).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );

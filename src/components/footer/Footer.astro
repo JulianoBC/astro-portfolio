@@ -1,8 +1,8 @@
 ---
 import { siteConfig } from '../../config/site';
+import { lp as lpPath } from '../../utils/i18n';
 const currentYear = new Date().getFullYear();
-const _seg = Astro.url.pathname.split('/')[1];
-const lp = (p: string) => `/${_seg.toLowerCase() === 'pt-br' ? 'pt-BR' : 'en'}${p === '/' ? '' : p}`;
+const lp = (p: string) => lpPath(Astro.url.pathname, p);
 ---
 
 <footer class="site-footer border-t border-gray-200 dark:border-gray-800 bg-white/70 dark:bg-gray-900/80 backdrop-blur-md transition-colors duration-300 mt-auto">

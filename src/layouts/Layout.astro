@@ -8,13 +8,10 @@ interface Props {
 import { siteConfig } from '../config/site';
 import Footer from '../components/footer/Footer.astro';
 import { ViewTransitions } from 'astro:transitions';
-import { seoLinks } from '../utils/seo';
+import SeoHead from '../components/SeoHead.astro';
 import Analytics from '@vercel/analytics/astro';
 
 const { title, lang = 'en', ogImage } = Astro.props;
-const seo = seoLinks(Astro.url.pathname, lang);
-const pageUrl = seo.canonical;
-const ogImageUrl = `${siteConfig.url}${ogImage || siteConfig.ogImage}`;
 ---
 
 <!doctype html>
@@ -27,22 +24,7 @@ const ogImageUrl = `${siteConfig.url}${ogImage || siteConfig.ogImage}`;
 		<meta name="generator" content={Astro.generator} />
 		<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
 		<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
-		<link rel="canonical" href={pageUrl} />
-		{seo.is404 && <meta name="robots" content="noindex" />}
-		{seo.alternates.map((alt) => (
-			<link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
-		))}
-		<meta property="og:type" content="website" />
-		<meta property="og:title" content={title} />
-		<meta property="og:description" content={siteConfig.description} />
-		<meta property="og:url" content={pageUrl} />
-		<meta property="og:site_name" content={siteConfig.title} />
-		<meta property="og:locale" content={seo.ogLocale} />
-		<meta property="og:image" content={ogImageUrl} />
-		<link rel="alternate" type="application/rss+xml" title={`${siteConfig.title} Blog`} href={`${siteConfig.url}/${lang}/rss.xml`} />
-		<meta name="twitter:card" content="summary" />
-		<meta name="twitter:title" content={title} />
-		<meta name="twitter:description" content={siteConfig.description} />
+		<SeoHead title={title} lang={lang} ogImage={ogImage} />
 		<title>{title}</title>
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
