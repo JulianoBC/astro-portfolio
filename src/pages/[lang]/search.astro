@@ -32,37 +32,5 @@ const title = isEn ? `Search — ${siteConfig.title}` : `Busca — ${siteConfig.
   </main>
 </Layout>
 
-<script is:inline>
-  function initPagefind() {
-    const el = document.getElementById('search');
-    if (!el || el.dataset.pagefindBound === '1') return;
-    el.dataset.pagefindBound = '1';
-    const css = document.createElement('link');
-    css.rel = 'stylesheet';
-    css.href = '/pagefind/pagefind-ui.css';
-    document.head.appendChild(css);
-    const s = document.createElement('script');
-    s.src = '/pagefind/pagefind-ui.js';
-    s.onload = () => {
-      if (window.PagefindUI) {
-        new window.PagefindUI({
-          element: '#search',
-          bundlePath: '/pagefind/',
-          showSubResults: true,
-          showImages: false,
-          processResult: (result) => {
-            // Normaliza URLs: index pode ter capturado paths sem locale
-            if (result.url && !result.url.includes('/en/') && !result.url.includes('/pt-BR/')) {
-              result.url = result.url.replace('julianobc.vercel.app', 'julianobc.vercel.app/' + (document.documentElement.lang === 'pt-BR' ? 'pt-BR' : 'en'));
-            }
-            return result;
-          },
-        });
-      }
-    };
-    document.head.appendChild(s);
-  }
-  document.addEventListener('DOMContentLoaded', initPagefind);
-  document.addEventListener('astro:page-load', initPagefind);
-</script>
+<script>import "../../scripts/pagefind-init";</script>
 
