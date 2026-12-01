@@ -75,20 +75,4 @@ const { lang = 'en' } = Astro.props;
   }
 </style>
 
-<script>
-  // Adiciona scroll suave para links internos
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(this: HTMLAnchorElement, e: Event) {
-      e.preventDefault();
-      const href = this.getAttribute('href');
-      if (href === '#top') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else if (href) {
-        const target = document.querySelector(href);
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth' });
-        }
-      }
-    });
-  });
-</script>
+<script>import "../../scripts/header-nav";</script>

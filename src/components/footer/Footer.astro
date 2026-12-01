@@ -121,11 +121,4 @@ const lp = (p: string) => lpPath(Astro.url.pathname, p);
   </div>
 </footer>
 
-<script>
-  const backToTopBtn = document.getElementById('back-to-top-btn');
-  if (backToTopBtn) {
-    backToTopBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  }
-</script>
+<script>import "../../scripts/footer";</script>
